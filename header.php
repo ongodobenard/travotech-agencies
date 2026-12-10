@@ -539,6 +539,7 @@ html body .rp-hero h1{font-size:clamp(1.5rem,3vw,2.3rem) !important;margin:0 0 1
         <?php endforeach; ?>
     </details>
 
+    <?php if ( function_exists( 'th_lab_menu' ) ) { th_lab_menu( 'mobile' ); } ?>
     <?php foreach ( $th_links as $l ) : ?>
         <a href="<?php echo esc_url( $l[0] ); ?>"<?php echo $l[2] ? ' class="active"' : ''; ?>><?php echo esc_html( $l[1] ); ?></a>
     <?php endforeach; ?>
@@ -696,6 +697,7 @@ html body .rp-hero h1{font-size:clamp(1.5rem,3vw,2.3rem) !important;margin:0 0 1
                 </div>
             </li>
 
+            <?php if ( function_exists( 'th_lab_menu' ) ) { th_lab_menu( 'desktop' ); } ?>
             <?php foreach ( $th_links as $l ) : ?>
             <li><a href="<?php echo esc_url( $l[0] ); ?>"<?php echo $l[2] ? ' class="active"' : ''; ?>><?php echo esc_html( $l[1] ); ?></a></li>
             <?php endforeach; ?>

@@ -1324,3 +1324,5 @@ html body .sh-cats li a{gap:0;}
 html body .th-side-row > a{padding-left:14px;}
 </style>' . "\n";
 }, 99 );
+
+require_once get_template_directory() . '/inc/lab-pages.php';
