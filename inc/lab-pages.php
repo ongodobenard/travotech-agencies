@@ -1,66 +1,94 @@
 <?php
-/* Travotech lab supply pages and header dropdown */
+/* Travotech lab supply pages v3 */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
 function th_lab_pages() {
-    /* menu, page heading, banner, meta description, browser title, intro, products, buying advice, why us, questions */
     return array(
-    'school-laboratory-equipment-kenya' => array( 'School Lab Equipment', 'Affordable School Laboratory Equipment in Nairobi, Kenya', 'homebg.png',
-        'Affordable school laboratory equipment in Nairobi and across Kenya for Physics, Chemistry and Biology. Request a school quote today.',
-        'School Lab Equipment Suppliers in Nairobi, Kenya | Travotech',
-        'Looking for affordable school laboratory equipment in Kenya? Travotech Agencies helps primary schools, junior schools, senior schools and colleges prepare their science rooms for practical lessons. Send one list for Physics, Chemistry and Biology and we will quote for the items we can supply.',
-        array( 'Biology: microscopes, prepared slides, hand lenses and dissecting kits', 'Chemistry: beakers, conical flasks, test tubes, burettes, pipettes and measuring cylinders', 'Physics: metre rules, lenses, mirrors, ammeters, voltmeters and connecting wires', 'General: balances, Bunsen burners, tripod stands, wire gauze and test tube racks', 'Safety: goggles, gloves, lab coats and first aid boxes' ),
-        'Count the learners in your largest practical class and decide how many will share each set of apparatus. Check what is broken or missing before the term starts. Order early ahead of examinations, when schools often need items at the same time. Ask whether glassware is borosilicate if it will be heated.',
-        'You deal with one supplier for your list, get a written quote for your accounts office and can arrange delivery to your school.',
-        array( 'Where can I buy cheap school lab equipment in Nairobi?' => 'Send Travotech Agencies your list and compare our quote. For a lower total, order as a school in one batch and tell us your budget.', 'Do you deliver to schools outside Nairobi?' => 'Yes. We deliver to Thika, Nakuru, Eldoret, Kisumu, Mombasa and other parts of Kenya.', 'Can you quote from a requirement list?' => 'Yes. Share it on WhatsApp or by email.' ) ),
-    'hospital-laboratory-equipment-kenya' => array( 'Hospital Lab Equipment', 'Hospital Laboratory Equipment Suppliers in Nairobi, Kenya', 'shopbg.png',
-        'Affordable hospital laboratory equipment in Nairobi, Kenya: ESR analyzers, autoclaves, balances and more for clinics and labs.',
-        'Hospital Lab Equipment in Nairobi & Kenya | Travotech',
-        'Travotech Agencies supplies hospital laboratory equipment in Nairobi and across Kenya to hospitals, clinics, medical centres and diagnostic laboratories. Whether you are opening a new lab or replacing one machine, we can help you match equipment to your tests, workload and budget.',
-        array( 'ESR analyzers for haematology benches', 'Portable steam sterilizers and autoclaves', 'Electronic balances', 'Centrifuges and laboratory microscopes', 'Other diagnostic equipment on request' ),
-        'Compare the full cost of owning a machine, including reagents, consumables and servicing, not only the purchase price. Confirm its power needs, bench space, sample capacity and warranty terms. Ask who will install it and train your staff before you pay.',
-        'We give advice before you buy, publish prices for many items in our online shop and deliver to your facility.',
-        array( 'How much does lab equipment cost in Kenya?' => 'It depends on the model and capacity. Check current prices in our shop or ask for a quote.', 'Do you supply affordable equipment for small clinics?' => 'Yes. Tell us your daily sample numbers so we can suggest a suitable size.', 'Do you deliver countrywide?' => 'Yes, including Thika, Nakuru, Kisumu, Eldoret and Mombasa.' ) ),
-    'school-laboratory-chemicals-reagents-kenya' => array( 'School Lab Chemicals &amp; Reagents', 'School Lab Chemicals and Reagents in Nairobi, Kenya', 'homebg2.png',
-        'Affordable school laboratory chemicals and reagents in Nairobi and across Kenya for Chemistry and Biology practicals. Request a quote.',
-        'School Lab Chemicals & Reagents in Kenya | Travotech',
-        'Plan your science practicals with school laboratory chemicals and reagents from Travotech Agencies in Nairobi. Schools across Kenya can send us their term or examination list and we will confirm availability, pack sizes and prices.',
-        array( 'Dilute acids and alkalis for titration practicals', 'Indicators such as phenolphthalein and methyl orange', 'Food test reagents such as Benedict&rsquo;s, iodine and Biuret solutions', 'Common laboratory salts', 'Distilled water' ),
-        'Orders should come from the school or a responsible adult. Buy only what you expect to use, check expiry dates and ask for a safety data sheet with each chemical. Keep chemicals labelled in a locked, ventilated store and use them under a trained teacher.',
-        'Ordering from one list saves time, and a written quote helps you plan the science budget.',
-        array( 'Can we get cheap lab reagents for our school?' => 'Ask us for a quote based on the quantities your classes need. Ordering the right pack size avoids waste.', 'When should we order for examinations?' => 'As soon as you have your list, so there is time to confirm stock and delivery.', 'Do you deliver outside Nairobi?' => 'Yes. Delivery arrangements for chemicals are confirmed with your quote.' ) ),
-    'hospital-laboratory-chemicals-reagents-kenya' => array( 'Hospital Chemicals &amp; Reagents', 'Hospital Laboratory Reagents and Chemicals in Nairobi, Kenya', 'aboutbg.png',
-        'Affordable hospital laboratory reagents, chemicals and chemistry kits in Nairobi and across Kenya for clinics and diagnostic labs.',
-        'Hospital Lab Reagents & Chemistry Kits Kenya | Travotech',
-        'Travotech Agencies supplies hospital laboratory reagents and chemistry kits in Nairobi and across Kenya. Clinics, hospitals and diagnostic laboratories can order single kits or request a quote for regular supplies.',
-        array( 'Clinical chemistry kits such as GPT (ALT)', 'Haematology reagents', 'Stains for microscopy', 'Rapid test kits and other reagents on request' ),
-        'Confirm that each kit is compatible with your analyzer and method. Check the number of tests per pack, storage temperature, expiry date and open-vial stability. Plan reorders early enough that testing is not interrupted.',
-        'You can see prices for listed kits in our shop, order on WhatsApp and arrange delivery to your laboratory.',
-        array( 'Where can I buy affordable lab reagents in Nairobi?' => 'Order from Travotech Agencies online or send us your list for a quote.', 'Will a kit work with my analyzer?' => 'Send us the analyzer model so we can check before you order.', 'Do you supply laboratories outside Nairobi?' => 'Yes. We confirm delivery and cold storage needs with each order.' ) ),
+    'school-laboratory-equipment-kenya' => array(
+        'menu' => 'School Lab Equipment', 'img' => 'homebg.png', 'cats' => array( 'school-lab-equipment', 'laboratory-hospital-machines-and-equipment' ),
+        'h1' => 'School Laboratory Equipment Suppliers in Nairobi, Kenya', 'kw' => 'school laboratory equipment in Kenya',
+        'title' => 'School Laboratory Equipment in Kenya | Prices & Suppliers Nairobi',
+        'desc' => 'School laboratory equipment in Kenya for Physics, Chemistry and Biology. Affordable lab apparatus suppliers in Nairobi. Request a quote.',
+        'answer' => 'You can order school laboratory equipment in Kenya from Travotech Agencies in Nairobi. Send your requirement list on WhatsApp or email for a quote, with delivery to schools in Nairobi, Thika and across Kenya.',
+        'intro' => 'Travotech Agencies helps schools find affordable school laboratory equipment in Kenya. Whether you are setting up a new science laboratory, restocking for junior school and senior school practicals or preparing for national examinations, one list gets you one clear quotation.',
+        'sections' => array(
+            'Science lab apparatus for schools' => '<ul><li><strong>Biology:</strong> microscopes, prepared slides, hand lenses and dissecting kits</li><li><strong>Chemistry:</strong> beakers, conical flasks, test tubes, burettes, pipettes and measuring cylinders</li><li><strong>Physics:</strong> metre rules, lenses, mirrors, ammeters, voltmeters and connecting wires</li><li><strong>General and safety:</strong> balances, Bunsen burners, tripod stands, goggles, gloves and lab coats</li></ul>',
+            'How to choose a school lab equipment supplier in Nairobi' => '<p>Ask for an itemised quotation, confirm which items are in stock and agree on a delivery date. Check that heated glassware is borosilicate and that balances and microscopes suit the level of your learners. Ordering one batch before the term starts avoids rushed buying during examinations.</p>',
+            'School lab equipment delivery across Kenya' => '<p>We serve schools in Nairobi, Thika, Kiambu, Machakos, Nakuru, Eldoret, Kisumu, Mombasa, Meru and Nyeri. Delivery time and cost are confirmed with your quote.</p>' ),
+        'faq' => array(
+            'How much does school laboratory equipment cost in Kenya?' => 'It depends on the items, quantities and quality. Send your list for a current quotation.',
+            'Where can I buy cheap school lab equipment in Nairobi?' => 'Compare itemised quotes. Travotech Agencies can quote your whole list so you can match it to your budget.',
+            'What equipment does a school science laboratory need?' => 'Glassware, heating apparatus, measuring instruments, microscopes, physics apparatus and safety gear, based on the subjects taught.',
+            'Can a school order on WhatsApp?' => 'Yes. Send the list to +254 720 737 151.' ) ),
+    'hospital-laboratory-equipment-kenya' => array(
+        'menu' => 'Hospital Lab Equipment', 'img' => 'shopbg.png', 'cats' => array( 'laboratory-hospital-machines-and-equipment' ),
+        'h1' => 'Hospital Laboratory Equipment Suppliers in Nairobi, Kenya', 'kw' => 'hospital laboratory equipment in Kenya',
+        'title' => 'Hospital Laboratory Equipment in Kenya | Medical Lab Machines Nairobi',
+        'desc' => 'Hospital and medical laboratory equipment in Kenya: analyzers, autoclaves, balances and more. Affordable prices from a Nairobi supplier.',
+        'answer' => 'Travotech Agencies supplies hospital laboratory equipment from Nairobi to hospitals, clinics and diagnostic laboratories across Kenya. Browse the products below or ask for a quote.',
+        'intro' => 'Find medical laboratory equipment in Kenya for a new clinic laboratory or a busy hospital department. Our team helps you match each machine to your tests, daily workload and budget.',
+        'sections' => array(
+            'Medical laboratory machines and equipment' => '<ul><li>ESR analyzers for haematology</li><li>Autoclaves and portable steam sterilizers</li><li>Electronic laboratory balances</li><li>Laboratory centrifuges and microscopes</li><li>Other diagnostic equipment on request</li></ul>',
+            'What to check before buying lab equipment in Kenya' => '<p>Compare the total cost of ownership: purchase price, reagents, consumables and servicing. Confirm power requirements, bench space, sample capacity, warranty terms, installation and staff training before you pay.</p>',
+            'Medical equipment suppliers serving all of Kenya' => '<p>We deliver to hospitals and clinics in Nairobi, Thika, Kiambu, Machakos, Nakuru, Eldoret, Kisumu, Mombasa, Meru and Nyeri.</p>' ),
+        'faq' => array(
+            'Where can I buy hospital laboratory equipment in Nairobi?' => 'Order from Travotech Agencies online, by phone or on WhatsApp.',
+            'How much do laboratory machines cost in Kenya?' => 'Prices vary by model and capacity. Listed products show their current price on this page.',
+            'Which equipment does a clinic laboratory need?' => 'This depends on the tests offered. A microscope, centrifuge and sterilizer are common starting points.',
+            'Do you deliver outside Nairobi?' => 'Yes, across Kenya.' ) ),
+    'school-laboratory-chemicals-reagents-kenya' => array(
+        'menu' => 'School Lab Chemicals &amp; Reagents', 'img' => 'homebg2.png', 'cats' => array( 'school-lab-chemicals', 'reagents' ),
+        'h1' => 'School Laboratory Chemicals and Reagents in Nairobi, Kenya', 'kw' => 'school laboratory chemicals in Kenya',
+        'title' => 'School Laboratory Chemicals & Reagents in Kenya | Nairobi Suppliers',
+        'desc' => 'School laboratory chemicals and reagents in Kenya for science practicals. Affordable quotes from a Nairobi supplier, delivery countrywide.',
+        'answer' => 'Schools can request laboratory chemicals and reagents from Travotech Agencies in Nairobi. Send your term or examination list and we will confirm availability, pack sizes and prices.',
+        'intro' => 'Plan Chemistry and Biology practicals with school laboratory chemicals in Kenya ordered from a single list.',
+        'sections' => array(
+            'Chemicals and reagents schools commonly request' => '<ul><li>Dilute acids and alkalis for titration</li><li>Indicators such as phenolphthalein and methyl orange</li><li>Benedict&rsquo;s, iodine and Biuret solutions for food tests</li><li>Common laboratory salts</li><li>Distilled water</li></ul>',
+            'Safe ordering and storage of school lab chemicals' => '<p>Orders should come from the school or a responsible adult. Ask for a safety data sheet with each chemical, keep containers labelled in a locked and ventilated store, and use them under a trained teacher.</p>',
+            'Ordering examination practical reagents early' => '<p>Share your list as soon as you have it, so there is time to confirm stock and delivery to your school anywhere in Kenya.</p>' ),
+        'faq' => array(
+            'Where can I buy school lab chemicals in Nairobi?' => 'Request them from Travotech Agencies by WhatsApp, phone or email.',
+            'How much do laboratory reagents for schools cost?' => 'Cost depends on the chemical, grade and pack size. Ask for a quotation.',
+            'Can individuals under 18 order chemicals?' => 'No. The school or a responsible adult should place the order.',
+            'Do you deliver chemicals outside Nairobi?' => 'Delivery arrangements are confirmed with each quote.' ) ),
+    'hospital-laboratory-chemicals-reagents-kenya' => array(
+        'menu' => 'Hospital Chemicals &amp; Reagents', 'img' => 'aboutbg.png', 'cats' => array( 'chemistry-kits', 'reagents' ),
+        'h1' => 'Hospital Laboratory Reagents and Chemicals in Nairobi, Kenya', 'kw' => 'laboratory reagents in Kenya',
+        'title' => 'Laboratory Reagents in Kenya | Chemistry Kits Suppliers Nairobi',
+        'desc' => 'Laboratory reagents in Kenya: chemistry kits, LFTs, UECs, lipid profile, blood grouping and serology. Nairobi supplier, countrywide delivery.',
+        'answer' => 'Travotech Agencies supplies hospital laboratory reagents and chemistry kits in Kenya, including LFT, UEC, lipid profile, blood grouping and serology products. Order online or on WhatsApp.',
+        'intro' => 'Order medical laboratory reagents in Kenya for clinics, hospitals and diagnostic laboratories, as single kits or regular supplies.',
+        'sections' => array(
+            'Clinical chemistry kits and laboratory reagents' => '<ul><li>Liver function test (LFT) reagents such as GPT (ALT)</li><li>Urea, electrolytes and creatinine (UEC) reagents</li><li>Lipid profile reagents</li><li>Blood grouping reagents</li><li>Serological test reagents</li></ul>',
+            'Choosing the right reagent kit' => '<p>Confirm compatibility with your analyzer and method, then check tests per pack, storage temperature, expiry date and open-vial stability. Reorder early so testing is not interrupted.</p>',
+            'Reagent suppliers for laboratories across Kenya' => '<p>We serve laboratories in Nairobi, Thika, Nakuru, Eldoret, Kisumu, Mombasa and other towns. Cold storage and delivery needs are confirmed with your order.</p>' ),
+        'faq' => array(
+            'Where can I buy laboratory reagents in Nairobi?' => 'Order from Travotech Agencies on this page, in our shop or on WhatsApp.',
+            'What reagents are used for liver function tests?' => 'Common LFT reagents measure ALT (GPT), AST (GOT), alkaline phosphatase, bilirubin, total protein and albumin.',
+            'What does a UEC test measure?' => 'Urea, electrolytes and creatinine, usually to help assess kidney function.',
+            'Will a kit work with my analyzer?' => 'Send us the analyzer model so we can check before you order.' ) ),
     );
 }
 
-/* Create or refresh the four pages once */
+/* Create or refresh the pages once, including Yoast fields */
 add_action( 'init', function () {
-    if ( get_option( 'th_lab_pages_v2' ) ) { return; }
+    if ( get_option( 'th_lab_pages_v3' ) ) { return; }
     foreach ( th_lab_pages() as $slug => $p ) {
-        $body = '<p>' . $p[5] . '</p><h2>' . $p[0] . ' we can quote for</h2><ul><li>' . implode( '</li><li>', $p[6] ) . '</li></ul>';
-        $body .= '<h2>Buying advice</h2><p>' . $p[7] . '</p><h2>Why order from Travotech Agencies</h2><p>' . $p[8] . '</p><h2>Frequently asked questions</h2>';
-        foreach ( $p[9] as $q => $a ) { $body .= '<h3>' . $q . '</h3><p>' . $a . '</p>'; }
-        $body .= '<h2>Request a quote</h2><p>Call <a href="tel:+254720737151">+254 720 737 151</a>, <a href="https://wa.me/254720737151">chat on WhatsApp</a>, email <a href="mailto:sales@travotechagencies.co.ke">sales@travotechagencies.co.ke</a> or <a href="' . esc_url( home_url( '/shop/' ) ) . '">visit our shop</a>.</p>';
-        $data = array( 'post_type' => 'page', 'post_status' => 'publish', 'post_name' => $slug, 'post_title' => $p[1], 'post_content' => $body );
+        $body = '<p>' . $p['intro'] . '</p>';
+        foreach ( $p['sections'] as $h => $html ) { $body .= '<h2>' . $h . '</h2>' . $html; }
+        $data = array( 'post_type' => 'page', 'post_status' => 'publish', 'post_name' => $slug, 'post_title' => $p['h1'], 'post_content' => $body );
         $old  = get_page_by_path( $slug );
-        if ( $old ) { $data['ID'] = $old->ID; wp_update_post( $data ); } else { wp_insert_post( $data ); }
+        if ( $old ) { $data['ID'] = $old->ID; }
+        $id = $old ? wp_update_post( wp_slash( $data ) ) : wp_insert_post( wp_slash( $data ) );
+        if ( $id ) {
+            update_post_meta( $id, '_yoast_wpseo_title', $p['title'] );
+            update_post_meta( $id, '_yoast_wpseo_metadesc', $p['desc'] );
+            update_post_meta( $id, '_yoast_wpseo_focuskw', $p['kw'] );
+        }
     }
-    update_option( 'th_lab_pages_v2', 1 );
+    update_option( 'th_lab_pages_v3', 1 );
 } );
-
-add_filter( 'pre_get_document_title', function ( $title ) {
-    foreach ( th_lab_pages() as $slug => $p ) {
-        if ( is_page( $slug ) ) { return $p[4]; }
-    }
-    return $title;
-}, 99 );
 
 function th_lab_url( $slug ) {
     $page = get_page_by_path( $slug );
@@ -70,29 +98,19 @@ function th_lab_url( $slug ) {
 function th_lab_menu( $where ) {
     $links = '';
     foreach ( th_lab_pages() as $slug => $p ) {
-        $a = '<a href="' . esc_url( th_lab_url( $slug ) ) . '">' . $p[0] . '</a>';
+        $a = '<a href="' . esc_url( th_lab_url( $slug ) ) . '">' . $p['menu'] . '</a>';
         $links .= ( 'desktop' === $where ) ? '<li>' . $a . '</li>' : $a;
     }
-    if ( 'desktop' === $where ) {
-        echo '<li class="th-labs"><a href="#" onclick="return false;">Lab Supplies <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></a><ul>' . $links . '</ul></li>';
-    } else {
-        echo '<details><summary>Lab Supplies</summary>' . $links . '</details>';
-    }
+    echo ( 'desktop' === $where )
+        ? '<li class="th-labs"><a href="#" onclick="return false;">Lab Supplies <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></a><ul>' . $links . '</ul></li>'
+        : '<details><summary>Lab Supplies</summary>' . $links . '</details>';
 }
 
 add_action( 'wp_head', function () {
-    echo '<style>
-.th-labs{position:relative}
-.th-labs ul{position:absolute;top:100%;left:0;min-width:270px;margin:0;padding:6px;list-style:none;background:#fff;border-top:3px solid #e53935;box-shadow:0 14px 36px rgba(0,0,0,.22);z-index:600;visibility:hidden;opacity:0;transition:.2s}
-.th-labs:hover ul,.th-labs:focus-within ul{visibility:visible;opacity:1}
-.th-labs ul a{display:block;padding:10px 12px;color:#093c3c;text-decoration:none;font-weight:600}
-.th-labs ul a:hover{background:#e4fafa}
-.th-lab-banner{background-size:cover;background-position:center;padding:80px 20px;text-align:center}
-.th-lab-banner h1{color:#fff;margin:0;font-size:clamp(1.7rem,4vw,2.8rem)}
-.th-lab-body{max-width:860px;margin:0 auto;padding:36px 20px;line-height:1.7}
-</style>';
+    echo '<style>.th-labs{position:relative}.th-labs ul{position:absolute;top:100%;left:0;min-width:270px;margin:0;padding:6px;list-style:none;background:#fff;border-top:3px solid #e53935;box-shadow:0 14px 36px rgba(0,0,0,.22);z-index:600;visibility:hidden;opacity:0;transition:.2s}.th-labs:hover ul,.th-labs:focus-within ul{visibility:visible;opacity:1}.th-labs ul a{display:block;padding:10px 12px;color:#093c3c;text-decoration:none;font-weight:600}.th-labs ul a:hover{background:#e4fafa}</style>';
+    if ( defined( 'WPSEO_VERSION' ) ) { return; }
     foreach ( th_lab_pages() as $slug => $p ) {
-        if ( is_page( $slug ) ) { echo '<meta name="description" content="' . esc_attr( $p[3] ) . '">'; }
+        if ( is_page( $slug ) ) { echo '<meta name="description" content="' . esc_attr( $p['desc'] ) . '">'; }
     }
 } );
 
