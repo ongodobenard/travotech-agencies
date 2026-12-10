@@ -3,6 +3,8 @@ get_header();
 $all  = th_lab_pages();
 $slug = get_post_field( 'post_name', get_queried_object_id() );
 $d    = $all[ $slug ];
+require_once __DIR__ . '/lab-faq-extra.php';
+$d['faq'] += th_lab_more_faq( $slug );
 $img  = get_template_directory_uri() . '/assets/js/images/' . $d['img'];
 $wa   = 'https://wa.me/254720737151?text=';
 
@@ -27,12 +29,12 @@ foreach ( $d['faq'] as $q => $a ) { $schema[] = array( '@type' => 'Question', 'n
 .lp-sec.alt{background:var(--th-lt)}
 .lp h1,.lp h2,.lp h3{font-family:var(--th-fh);color:var(--th-dk);line-height:1.25}
 .lp h2{font-size:clamp(1.35rem,2.8vw,2rem);margin:0 0 14px}
-.lp-hero{background-size:cover;background-position:center;padding:clamp(60px,10vw,120px) 0}
-.lp .lp-hero h1{color:#fff;font-size:clamp(1.8rem,4vw,2.9rem);max-width:760px;margin:0 0 22px}
+.lp-banner{background-size:cover;background-position:center;padding:clamp(60px,10vw,120px) 0}
+.lp .lp-banner h1{color:#fff;font-size:clamp(1.8rem,4vw,2.9rem);max-width:760px;margin:0 0 22px}
 .lp-btn{display:inline-block;padding:11px 22px;border-radius:6px;background:var(--th-g);color:#fff!important;font:600 13px var(--th-fh);text-transform:uppercase;text-decoration:none;margin:0 8px 8px 0}
 .lp-btn.red{background:var(--th-red)}
 .lp-btn.wa{background:#25d366}
-.lp-answer{background:#fff;border-left:5px solid var(--th-red);border-radius:12px;padding:22px 26px;margin-top:-34px;position:relative;box-shadow:0 12px 34px rgba(9,60,60,.14)}
+.lp-answer{background:var(--th-lt);border:1px solid #cfeeee;border-radius:14px;padding:22px 26px;margin-top:28px}
 .lp-answer p{margin:0;font-size:1.08rem}
 .lp-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:22px 0}
 .lp-card{background:#fff;border:1px solid #d7f0f0;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;box-shadow:0 4px 16px rgba(9,60,60,.07)}
@@ -50,10 +52,19 @@ foreach ( $d['faq'] as $q => $a ) { $schema[] = array( '@type' => 'Question', 'n
 .lp summary{cursor:pointer;font-weight:700;color:var(--th-dk)}
 @media(max-width:1000px){.lp-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:700px){.lp-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.lp-card img{height:130px}.lp-card h3{font-size:.85rem}}
+.lp-faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.lp .lp-faq details{margin:0;box-shadow:0 3px 12px rgba(9,60,60,.06)}
+.lp-faq details[open]{border-color:var(--th-g);background:#f7fdfd}
+.lp-faq summary{display:flex;justify-content:space-between;align-items:center;gap:12px;list-style:none}
+.lp-faq summary::-webkit-details-marker{display:none}
+.lp-faq summary::after{content:'+';font-size:22px;line-height:1;color:var(--th-g)}
+.lp-faq details[open] summary::after{content:'\2212'}
+.lp-faq details p{margin:10px 0 0}
+@media(max-width:800px){.lp-faq{grid-template-columns:1fr;gap:10px}.lp-answer{padding:16px 18px;margin-top:18px}}
 </style>
 <?php while ( have_posts() ) : the_post(); ?>
 <main class="lp">
-    <section class="lp-hero" style="background-image:linear-gradient(rgba(7,47,47,.76),rgba(7,47,47,.76)),url('<?php echo esc_url( $img ); ?>')">
+    <section class="lp-banner" style="background-image:linear-gradient(rgba(7,47,47,.76),rgba(7,47,47,.76)),url('<?php echo esc_url( $img ); ?>')">
         <div class="lp-wrap">
             <h1><?php the_title(); ?></h1>
             <a class="lp-btn red" href="<?php echo esc_url( $cat_url ); ?>">Shop products</a>
@@ -83,11 +94,11 @@ foreach ( $d['faq'] as $q => $a ) { $schema[] = array( '@type' => 'Question', 'n
     <section class="lp-sec alt"><div class="lp-wrap lp-text"><?php the_content(); ?></div></section>
 
     <section class="lp-sec"><div class="lp-wrap">
-        <h2>Frequently asked questions</h2>
+        <h2>Frequently asked questions</h2><div class="lp-faq">
         <?php foreach ( $d['faq'] as $q => $a ) : ?>
         <details><summary><?php echo esc_html( $q ); ?></summary><p><?php echo esc_html( $a ); ?></p></details>
         <?php endforeach; ?>
-        <h2 style="margin-top:36px">Related laboratory supplies</h2>
+        </div><h2 style="margin-top:36px">Related laboratory supplies</h2>
         <?php foreach ( $all as $s => $p ) : if ( $s === $slug ) { continue; } ?>
         <a class="lp-btn" href="<?php echo esc_url( th_lab_url( $s ) ); ?>"><?php echo $p['menu']; ?></a>
         <?php endforeach; ?>
