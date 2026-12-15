@@ -106,6 +106,21 @@ $trv_social_labels = array(
 );
 
 $trv_wa_icon = '<i class="fa-brands fa-whatsapp" aria-hidden="true"></i>';
+/* Category names: Title Case, leading junk characters removed */
+$trv_fmt_cat = function ( $name ) {
+    $name = html_entity_decode( (string) $name, ENT_QUOTES, 'UTF-8' );
+    $name = preg_replace( '/^[^\p{L}\p{N}]+/u', '', trim( $name ) );
+    if ( function_exists( 'mb_convert_case' ) ) {
+        $name = mb_convert_case( mb_strtolower( $name, 'UTF-8' ), MB_CASE_TITLE, 'UTF-8' );
+    } else {
+        $name = ucwords( strtolower( $name ) );
+    }
+    return preg_replace_callback(
+        '/(?<=\s)(and|or|of|for|the|in|on|to|with)(?=\s)/iu',
+        function ( $m ) { return strtolower( $m[1] ); },
+        $name
+    );
+};
 
 $trv_quote_link = 'https://wa.me/' . $trv_wa . '?text=' . rawurlencode( 'Hello Travotech Agencies, I would like a quote for lab / hospital equipment.' );
 $trv_order_link = 'https://wa.me/' . $trv_wa . '?text=' . rawurlencode( 'Hello Travotech Agencies! I would like to place an order.' );
@@ -430,6 +445,23 @@ html body .trv-footer .trv-foot-contact li:nth-child(2){min-width:0;}
 @media (max-width:900px){
     html body .trv-footer .trv-foot-contact li:nth-child(2) a{font-size:clamp(.8rem,4.2vw,1.05rem) !important;}
 }
+
+/* ---- footer-ref-v1: sizes matched to the Leshavin reference footer (keep last) ---- */
+html body .trv-footer{font-size:1rem !important;}
+html body .trv-footer .trv-foot-desc{font-size:.875rem !important;line-height:1.7 !important;}
+html body .trv-footer .trv-foot-logo-tag{font-size:.8rem !important;}
+html body .trv-footer .trv-foot-h{font-size:1rem !important;}
+html body .trv-footer .trv-foot-links a{font-size:.875rem !important;line-height:1.6 !important;padding:4px 0 !important;text-transform:none !important;}
+html body .trv-footer .trv-foot-contact li,
+html body .trv-footer .trv-foot-contact a,
+html body .trv-footer .trv-foot-contact span{font-size:.875rem !important;line-height:1.6 !important;}
+html body .trv-footer .trv-foot-contact i{font-size:.95rem !important;}
+html body .trv-footer .trv-foot-contact li:nth-child(2) a{font-size:.875rem !important;white-space:nowrap !important;}
+html body .trv-footer .trv-foot-soc i{font-size:1.05rem !important;}
+@media (max-width:900px){
+    html body .trv-footer .trv-foot-links a{font-size:.875rem !important;padding:4px 0 !important;}
+    html body .trv-footer .trv-foot-contact li:nth-child(2) a{font-size:clamp(.78rem,3.8vw,.875rem) !important;}
+}
 </style>
 
 <footer class="trv-footer" role="contentinfo">
@@ -486,7 +518,7 @@ html body .trv-footer .trv-foot-contact li:nth-child(2){min-width:0;}
               $trv_link = get_term_link( $trv_c );
               if ( is_wp_error( $trv_link ) ) { continue; }
           ?>
-            <li><a href="<?php echo esc_url( $trv_link ); ?>"><?php echo esc_html( $trv_c->name ); ?></a></li>
+            <li><a href="<?php echo esc_url( $trv_link ); ?>"><?php echo esc_html( $trv_fmt_cat( $trv_c->name ) ); ?></a></li>
           <?php
             endforeach;
           else :
