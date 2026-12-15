@@ -59,6 +59,21 @@ foreach ( $th_soc_def as $d ) {
     if ( $u !== '' ) { $th_socials[] = array( $d[0], $u, $d[2], $d[3] ); }
 }
 
+/* Category names: Title Case, leading junk characters removed */
+$th_fmt = function ( $name ) {
+    $name = html_entity_decode( (string) $name, ENT_QUOTES, 'UTF-8' );
+    $name = preg_replace( '/^[^\p{L}\p{N}]+/u', '', trim( $name ) );
+    if ( function_exists( 'mb_convert_case' ) ) {
+        $name = mb_convert_case( mb_strtolower( $name, 'UTF-8' ), MB_CASE_TITLE, 'UTF-8' );
+    } else {
+        $name = ucwords( strtolower( $name ) );
+    }
+    return preg_replace_callback(
+        '/(?<=\s)(and|or|of|for|the|in|on|to|with)(?=\s)/iu',
+        function ( $m ) { return strtolower( $m[1] ); },
+        $name
+    );
+};
 /* Shop by Category: live WooCommerce categories (main + sub-categories) */
 $th_cats = array();
 if ( taxonomy_exists( 'product_cat' ) ) {
@@ -72,10 +87,10 @@ if ( taxonomy_exists( 'product_cat' ) ) {
             if ( ! is_wp_error( $kt ) ) {
                 foreach ( $kt as $k ) {
                     $ku = get_term_link( $k );
-                    if ( ! is_wp_error( $ku ) ) { $kids[] = array( $k->name, $ku ); }
+                    if ( ! is_wp_error( $ku ) ) { $kids[] = array( $th_fmt( $k->name ), $ku ); }
                 }
             }
-            $th_cats[] = array( $p->name, $pu, $kids );
+            $th_cats[] = array( $th_fmt( $p->name ), $pu, $kids );
         }
     }
 }
