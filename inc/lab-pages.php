@@ -94,7 +94,7 @@ function th_lab_pages() {
 
 /* Create or refresh the pages once, including Yoast fields */
 add_action( 'init', function () {
-    if ( get_option( 'th_lab_pages_v3' ) ) { return; }
+    if ( get_option( 'th_lab_pages_v4' ) ) { return; }
     foreach ( th_lab_pages() as $slug => $p ) {
         $body = '<p>' . $p['intro'] . '</p>';
         foreach ( $p['sections'] as $h => $html ) { $body .= '<h2>' . $h . '</h2>' . $html; }
@@ -108,7 +108,7 @@ add_action( 'init', function () {
             update_post_meta( $id, '_yoast_wpseo_focuskw', $p['kw'] );
         }
     }
-    update_option( 'th_lab_pages_v3', 1 );
+    update_option( 'th_lab_pages_v4', 1 );
 } );
 
 function th_lab_url( $slug ) {
