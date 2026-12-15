@@ -32,6 +32,13 @@ function th_lab_more_faq( $slug ) {
             'Can laboratories order reagents regularly?' => 'Yes. Ask for a quotation based on your monthly test volumes.',
             'How do I check the expiry date before ordering?' => 'Ask us to confirm the expiry date and pack size when you order.',
             'What are your opening hours?' => $hours ),
+        'theatre-icu-equipment-kenya' => array(
+            'Can you set up a full operating theatre?' => 'Yes. Send us your theatre plan and we will quote the equipment and furniture needed.',
+            'What is the difference between an ICU bed and a regular hospital bed?' => 'An ICU bed usually has electric positioning, side rails and features that support critically ill patients.',
+            'Do you service theatre and ICU equipment after purchase?' => 'Ask us about servicing and spare parts for the specific equipment you order.',
+            'Can a hospital get a quotation for a bulk order?' => 'Yes. Share your list and quantities for an itemised quotation.',
+            'Can I order theatre equipment on WhatsApp?' => 'Yes. Message +254 720 737 151 with the product name.',
+            'What are your opening hours?' => $hours ),
     );
     $out = array();
     foreach ( isset( $all[ $slug ] ) ? $all[ $slug ] : array() as $q => $a ) {

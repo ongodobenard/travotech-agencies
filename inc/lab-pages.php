@@ -68,6 +68,23 @@ function th_lab_pages() {
             'What reagents are used for liver function tests?' => 'Common LFT reagents measure ALT (GPT), AST (GOT), alkaline phosphatase, bilirubin, total protein and albumin.',
             'What does a UEC test measure?' => 'Urea, electrolytes and creatinine, usually to help assess kidney function.',
             'Will a kit work with my analyzer?' => 'Send us the analyzer model so we can check before you order.' ) ),
+    'theatre-icu-equipment-kenya' => array(
+        'menu' => 'Theatre &amp; ICU Equipment', 'img' => 'shopbg.png', 'cats' => array( 'theatre-icu-equipment' ),
+        'h1' => 'Theatre and ICU Equipment Suppliers in Nairobi, Kenya', 'kw' => 'theatre and ICU equipment in Kenya',
+        'title' => 'Theatre & ICU Equipment in Kenya | Operating Theatre Supplies Nairobi',
+        'desc' => 'Theatre and ICU equipment in Kenya: operating theatre lights, tables, ICU beds, monitors and ventilators. Affordable Nairobi supplier.',
+        'answer' => 'Travotech Agencies supplies operating theatre and ICU equipment from Nairobi to hospitals and surgical centres across Kenya. Browse the products below or ask for a quote.',
+        'intro' => 'Find theatre and ICU equipment in Kenya for a new operating theatre, a critical care unit or an equipment upgrade. Our team helps hospitals and surgical centres choose reliable equipment that fits their budget and their patient load.',
+        'sections' => array(
+            'Operating theatre and ICU equipment we supply' => '<ul><li>Operating theatre lights and tables</li><li>Anaesthesia machines and patient monitors</li><li>ICU beds and electric hospital beds</li><li>Ventilators and oxygen concentrators</li><li>Surgical instrument trolleys and theatre furniture</li></ul>',
+            'Choosing theatre and ICU equipment in Kenya' => '<p>Confirm power requirements, backup power needs, servicing and spare parts availability before you buy. Check warranty terms and ask whether installation and staff training are included, especially for ventilators, anaesthesia machines and monitors.</p>',
+            'Theatre and ICU equipment delivery across Kenya' => '<p>We serve hospitals and surgical centres in Nairobi, Thika, Kiambu, Machakos, Nakuru, Eldoret, Kisumu, Mombasa, Meru and Nyeri. Installation and delivery are confirmed with your quote.</p>' ),
+        'faq' => array(
+            'Where can I buy theatre equipment in Nairobi?' => 'Order from Travotech Agencies online, by phone or on WhatsApp.',
+            'How much does an ICU bed cost in Kenya?' => 'Prices vary by features such as electric positioning. Listed products show their current price on this page.',
+            'What equipment does a new operating theatre need?' => 'This depends on the procedures performed. A theatre light, table, anaesthesia machine and monitor are common starting points.',
+            'Do you supply ICU ventilators?' => 'Yes. Send us your requirements so we can confirm the right model.',
+            'Do you deliver outside Nairobi?' => 'Yes, across Kenya.' ) ),
     );
 }
 
