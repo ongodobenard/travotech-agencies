@@ -407,22 +407,129 @@ section[aria-labelledby="hp-new-h"] .hp-card .hp-btn-sm{padding:7px 6px;font-siz
 @media (max-width:560px){.ofr-btns .hp-btn{width:100%;}}
 </style>
 
+<style id="tt-hero-css">
+/* tt-hero: DevNovaTech hero layout. Same height and margins as every other hero on the site. */
+:root{ --tt-hero-pt:46px; --tt-hero-pb:40px; }
+.tt-hero{ position:relative; background:var(--th-dk,#093c3c); color:#fff; overflow:hidden; }
+.tt-hero .tt-track{ display:grid; }
+.tt-hero .tt-slide{ grid-area:1 / 1; position:relative; display:flex; align-items:center; padding-top:var(--tt-hero-pt,46px); padding-bottom:var(--tt-hero-pb,40px); opacity:0; visibility:hidden; transition:opacity .7s ease, visibility .7s ease; }
+.tt-hero .tt-slide.is-active{ opacity:1; visibility:visible; z-index:1; }
+.tt-hero .tt-bg{ position:absolute; inset:0; width:100%; height:100%; max-width:none; object-fit:cover; object-position:right center; display:block; }
+.tt-hero .tt-slide::before{ content:""; position:absolute; inset:0; z-index:1; background:linear-gradient(90deg, rgba(7,47,47,.95) 0%, rgba(7,47,47,.86) 42%, rgba(7,47,47,.40) 100%); }
+.tt-hero .hp-wrap{ position:relative; z-index:2; width:100%; }
+.tt-hero .tt-copy{ max-width:660px; text-align:left; }
+.tt-hero .tt-eyebrow{ display:block; margin-bottom:10px; font:700 12.5px/1.4 var(--th-fb,'Inter',system-ui,sans-serif); letter-spacing:.14em; text-transform:uppercase; color:#ff8a82; }
+.tt-hero .tt-title{ margin:0 0 12px; color:#fff; font-family:var(--th-fh,'Oswald','Arial Narrow',sans-serif); font-size:clamp(1.7rem,4vw,2.9rem); line-height:1.15; text-transform:uppercase; letter-spacing:.01em; }
+.tt-hero .tt-text{ margin:0 0 20px; max-width:600px; color:rgba(255,255,255,.93); font-size:clamp(.98rem,1.5vw,1.12rem); line-height:1.65; }
+.tt-hero .tt-btns{ display:flex; flex-wrap:wrap; gap:12px; justify-content:flex-start; }
+.tt-hero .tt-arrow{ position:absolute; top:50%; transform:translateY(-50%); z-index:5; width:40px; height:40px; border-radius:50%; border:1px solid rgba(255,255,255,.5); background:rgba(7,47,47,.55); color:#fff; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:14px; transition:background .2s, border-color .2s; }
+.tt-hero .tt-prev{ left:8px; } .tt-hero .tt-next{ right:8px; }
+.tt-hero .tt-arrow:hover{ background:var(--th-red,#e53935); border-color:var(--th-red,#e53935); }
+.tt-hero .tt-dots{ position:absolute; left:0; right:0; bottom:12px; z-index:5; display:flex; justify-content:center; gap:8px; }
+.tt-hero .tt-dot{ width:9px; height:9px; padding:0; border:0; border-radius:6px; background:rgba(255,255,255,.45); cursor:pointer; transition:width .25s, background .25s; }
+.tt-hero .tt-dot.is-on{ width:26px; background:#fff; }
+@media (max-width:1100px){ .tt-hero .tt-arrow{ display:none; } }
+@media (max-width:900px){ .tt-hero .tt-slide::before{ background:rgba(7,47,47,.84); } }
+@media (max-width:640px){
+  :root{ --tt-hero-pt:30px; --tt-hero-pb:26px; }
+  .tt-hero .tt-copy{ max-width:none; margin:0 auto; text-align:center; }
+  .tt-hero .tt-eyebrow{ font-size:11px; margin-bottom:8px; }
+  .tt-hero .tt-title{ font-size:clamp(1.45rem,6.4vw,1.8rem); margin-bottom:8px; }
+  .tt-hero .tt-text{ margin:0 auto 16px; font-size:.95rem; line-height:1.55; }
+  .tt-hero .tt-btns{ flex-direction:column; align-items:stretch; justify-content:center; gap:10px; }
+  .tt-hero .tt-btns .hp-btn{ width:100%; padding:11px 18px; font-size:13px; }
+  .tt-hero .tt-dots{ bottom:8px; }
+  .tt-hero .tt-dot{ width:8px; height:8px; }
+  .tt-hero .tt-dot.is-on{ width:22px; }
+}
+@media (prefers-reduced-motion:reduce){ .tt-hero .tt-slide{ transition:none; } }
+</style>
 <main class="hp" id="main">
 
-    <!-- HERO: one image, no slider -->
-    <section class="hp-hero" aria-labelledby="hp-h1">
-        <img src="<?php echo esc_url( $hp_hero ); ?>" alt="Laboratory and hospital equipment supplied by Travotech Agencies in Kenya" width="1600" height="700" fetchpriority="high" decoding="async">
-        <div class="hp-wrap">
-            <div class="hp-hero-txt">
-                <h1 id="hp-h1">Laboratory &amp; Hospital Equipment Supplier in Kenya</h1>
-                <p>Quality, reliability and better healthcare. Travotech Agencies supplies monitoring, laboratory and diagnostic equipment to hospitals, clinics and laboratories in Nairobi, Thika and across Kenya.</p>
-                <div class="hp-hero-btns">
-                    <a class="hp-btn hp-btn-red" href="<?php echo esc_url( $hp_shop ); ?>"><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i> Shop equipment</a>
-                    <a class="hp-btn hp-btn-ghost" href="<?php echo esc_url( $hp_contact ); ?>"><i class="fa-solid fa-phone" aria-hidden="true"></i> Request a quote</a>
+    <!-- tt-hero -->
+<?php
+$tt_dir    = get_template_directory() . '/assets/js/images/';
+$tt_slides = array(
+    array(
+        'img'     => 'travotech_icu_hero.webp',
+        'eyebrow' => 'Theatre & ICU Equipment',
+        'title'   => 'ICU & Theatre Equipment Supplier in Kenya',
+        'text'    => 'Monitoring, life-support and theatre equipment for ICUs, operating theatres and wards. Quality assured products, expert advice and delivery in Nairobi, Thika and across Kenya.',
+        'btn'     => 'Shop ICU & Theatre',
+        'icon'    => 'fa-heart-pulse',
+        'url'     => home_url( '/product-category/theatre-icu-equipment/' ),
+        'alt'     => 'ICU and theatre equipment supplied by Travotech Agencies in Kenya',
+    ),
+    array(
+        'img'     => 'travotech_orthopedic_hero.webp',
+        'eyebrow' => 'Orthopedic & Physiotherapy',
+        'title'   => 'Orthopedic & Physiotherapy Equipment in Kenya',
+        'text'    => 'Supports, braces, mobility aids and physiotherapy equipment for hospitals, clinics and rehabilitation centres. Genuine products, honest advice and fast delivery across Kenya.',
+        'btn'     => 'Shop Orthopedic & Physio',
+        'icon'    => 'fa-bone',
+        'url'     => home_url( '/product-category/orthopedic-physiotherapy/' ),
+        'alt'     => 'Orthopedic and physiotherapy equipment supplied by Travotech Agencies in Kenya',
+    ),
+);
+?>
+<section class="tt-hero" id="tt-hero" aria-roledescription="carousel" aria-label="Featured equipment">
+    <div class="tt-track">
+        <?php foreach ( $tt_slides as $tt_i => $tt_s ) :
+            $tt_src = file_exists( $tt_dir . $tt_s['img'] ) ? $hp_img_dir . $tt_s['img'] : $hp_hero;
+            $tt_tag = ( 0 === $tt_i ) ? 'h1' : 'h2'; ?>
+        <div class="tt-slide<?php echo 0 === $tt_i ? ' is-active' : ''; ?>" role="group" aria-roledescription="slide" aria-label="<?php echo esc_attr( ( $tt_i + 1 ) . ' of ' . count( $tt_slides ) ); ?>"<?php echo 0 === $tt_i ? '' : ' inert aria-hidden="true"'; ?>>
+            <img class="tt-bg" src="<?php echo esc_url( $tt_src ); ?>" alt="<?php echo esc_attr( $tt_s['alt'] ); ?>" width="1600" height="700" decoding="async"<?php echo 0 === $tt_i ? ' fetchpriority="high"' : ' loading="lazy"'; ?>>
+            <div class="hp-wrap">
+                <div class="tt-copy">
+                    <span class="tt-eyebrow"><?php echo esc_html( $tt_s['eyebrow'] ); ?></span>
+                    <<?php echo $tt_tag; ?> class="tt-title"><?php echo esc_html( $tt_s['title'] ); ?></<?php echo $tt_tag; ?>>
+                    <p class="tt-text"><?php echo esc_html( $tt_s['text'] ); ?></p>
+                    <div class="tt-btns">
+                        <a class="hp-btn hp-btn-red" href="<?php echo esc_url( $tt_s['url'] ); ?>"><i class="fa-solid <?php echo esc_attr( $tt_s['icon'] ); ?>" aria-hidden="true"></i> <?php echo esc_html( $tt_s['btn'] ); ?></a>
+                        <a class="hp-btn hp-btn-ghost" href="<?php echo esc_url( $hp_contact ); ?>"><i class="fa-solid fa-phone" aria-hidden="true"></i> Request a quote</a>
+                    </div>
                 </div>
             </div>
         </div>
-    </section>
+        <?php endforeach; ?>
+    </div>
+    <button type="button" class="tt-arrow tt-prev" aria-label="Previous slide"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+    <button type="button" class="tt-arrow tt-next" aria-label="Next slide"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+    <div class="tt-dots" role="tablist" aria-label="Choose slide">
+        <?php foreach ( $tt_slides as $tt_i => $tt_s ) : ?>
+        <button type="button" class="tt-dot<?php echo 0 === $tt_i ? ' is-on' : ''; ?>" role="tab" aria-selected="<?php echo 0 === $tt_i ? 'true' : 'false'; ?>" aria-label="<?php echo esc_attr( 'Slide ' . ( $tt_i + 1 ) ); ?>"></button>
+        <?php endforeach; ?>
+    </div>
+</section>
+<script>
+(function () {
+  var r = document.getElementById('tt-hero'); if (!r) { return; }
+  var s = [].slice.call(r.querySelectorAll('.tt-slide')), d = [].slice.call(r.querySelectorAll('.tt-dot')), i = 0, t = null;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(n) {
+    i = (n + s.length) % s.length;
+    s.forEach(function (el, k) {
+      var on = (k === i);
+      el.classList.toggle('is-active', on);
+      if (on) { el.removeAttribute('inert'); el.removeAttribute('aria-hidden'); }
+      else { el.setAttribute('inert', ''); el.setAttribute('aria-hidden', 'true'); }
+    });
+    d.forEach(function (b, k) { b.classList.toggle('is-on', k === i); b.setAttribute('aria-selected', k === i ? 'true' : 'false'); });
+  }
+  function stop() { if (t) { clearInterval(t); t = null; } }
+  function play() { stop(); if (reduce || s.length < 2) { return; } t = setInterval(function () { show(i + 1); }, 6500); }
+  r.querySelector('.tt-prev').addEventListener('click', function () { show(i - 1); play(); });
+  r.querySelector('.tt-next').addEventListener('click', function () { show(i + 1); play(); });
+  d.forEach(function (b, k) { b.addEventListener('click', function () { show(k); play(); }); });
+  r.addEventListener('mouseenter', stop); r.addEventListener('mouseleave', play);
+  r.addEventListener('focusin', stop); r.addEventListener('focusout', play);
+  var x0 = null;
+  r.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  r.addEventListener('touchend', function (e) { if (x0 === null) { return; } var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) { show(i + (dx < 0 ? 1 : -1)); play(); } x0 = null; }, { passive: true });
+  play();
+})();
+</script>
+<!-- /tt-hero -->
 
     <!-- TRUST STRIP -->
     <section class="hp-trust" aria-label="Why buy from Travotech">
