@@ -408,14 +408,15 @@ section[aria-labelledby="hp-new-h"] .hp-card .hp-btn-sm{padding:7px 6px;font-siz
 </style>
 
 <style id="tt-hero-css">
-/* tt-hero: full-bleed image coverage with subtle top/bottom rounded corners & light overlay */
-:root{ --tt-hero-radius:18px; --tt-hero-pt:52px; --tt-hero-pb:48px; }
-.tt-hero{ position:relative; width:100%; margin:0; border-radius:0 0 var(--tt-hero-radius) var(--tt-hero-radius); background:var(--th-dk,#093c3c); color:#fff; overflow:hidden; }
-.tt-hero .tt-track{ display:grid; width:100%; }
-.tt-hero .tt-slide{ grid-area:1 / 1; position:relative; display:flex; align-items:center; width:100%; min-height:430px; margin:0; padding-top:var(--tt-hero-pt); padding-bottom:var(--tt-hero-pb); overflow:hidden; opacity:0; visibility:hidden; transition:opacity .7s ease, visibility .7s ease; }
+/* tt-hero: clean white outer frame, rounded hero card, light scrim */
+:root{ --tt-hero-mx:clamp(12px,3vw,36px); --tt-hero-my:16px; --tt-hero-radius:16px; --tt-hero-pt:52px; --tt-hero-pb:48px; }
+body, .site, .site-main, main.hp{ background:#ffffff !important; }
+.tt-hero{ position:relative; margin:var(--tt-hero-my) var(--tt-hero-mx); border-radius:var(--tt-hero-radius); background:transparent !important; color:#fff; overflow:hidden; box-shadow:0 12px 32px rgba(0,0,0,.14); }
+.tt-hero .tt-track{ display:grid; }
+.tt-hero .tt-slide{ grid-area:1 / 1; position:relative; display:flex; align-items:center; min-height:420px; margin:0; padding-top:var(--tt-hero-pt); padding-bottom:var(--tt-hero-pb); border-radius:var(--tt-hero-radius); overflow:hidden; opacity:0; visibility:hidden; transition:opacity .7s ease, visibility .7s ease; }
 .tt-hero .tt-slide.is-active{ opacity:1; visibility:visible; z-index:1; }
-.tt-hero .tt-bg{ position:absolute; inset:0; width:100%; height:100%; max-width:none; object-fit:cover; object-position:right center; display:block; }
-.tt-hero .tt-slide::before{ content:""; position:absolute; inset:0; z-index:1; background:linear-gradient(90deg, rgba(7,24,48,.62) 0%, rgba(7,24,48,.30) 52%, rgba(7,24,48,.06) 100%); }
+.tt-hero .tt-bg{ position:absolute; inset:0; width:100%; height:100%; max-width:none; object-fit:cover; object-position:right center; display:block; border-radius:var(--tt-hero-radius); }
+.tt-hero .tt-slide::before{ content:""; position:absolute; inset:0; z-index:1; border-radius:var(--tt-hero-radius); background:linear-gradient(90deg, rgba(7,24,48,.58) 0%, rgba(7,24,48,.28) 52%, rgba(7,24,48,.06) 100%) !important; }
 .tt-hero .hp-wrap{ position:relative; z-index:2; width:100%; margin-left:auto; margin-right:auto; }
 .tt-hero .tt-copy{ max-width:660px; text-align:left; }
 .tt-hero .tt-eyebrow{ display:block; margin-bottom:10px; font:700 12.5px/1.4 var(--th-fb,'Inter',system-ui,sans-serif); letter-spacing:.14em; text-transform:uppercase; color:#ff9e96; text-shadow:0 1px 8px rgba(0,0,0,.85); }
@@ -429,9 +430,9 @@ section[aria-labelledby="hp-new-h"] .hp-card .hp-btn-sm{padding:7px 6px;font-siz
 .tt-hero .tt-dot{ width:9px; height:9px; padding:0; border:0; border-radius:6px; background:rgba(255,255,255,.55); cursor:pointer; transition:width .25s, background .25s; }
 .tt-hero .tt-dot.is-on{ width:26px; background:#fff; }
 @media (max-width:1100px){ .tt-hero .tt-arrow{ display:none; } }
-@media (max-width:900px){ .tt-hero .tt-slide::before{ background:linear-gradient(180deg, rgba(7,24,48,.52) 0%, rgba(7,24,48,.36) 100%); } }
+@media (max-width:900px){ .tt-hero .tt-slide::before{ background:linear-gradient(180deg, rgba(7,24,48,.48) 0%, rgba(7,24,48,.28) 100%) !important; } }
 @media (max-width:640px){
-  :root{ --tt-hero-radius:14px; --tt-hero-pt:34px; --tt-hero-pb:30px; }
+  :root{ --tt-hero-mx:10px; --tt-hero-my:10px; --tt-hero-radius:12px; --tt-hero-pt:34px; --tt-hero-pb:30px; }
   .tt-hero .tt-slide{ min-height:340px; }
   .tt-hero .tt-copy{ max-width:none; margin:0 auto; text-align:center; }
   .tt-hero .tt-eyebrow{ font-size:11px; margin-bottom:8px; }
