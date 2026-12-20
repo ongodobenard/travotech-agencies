@@ -408,27 +408,36 @@ section[aria-labelledby="hp-new-h"] .hp-card .hp-btn-sm{padding:7px 6px;font-siz
 </style>
 
 <style id="tt-hero-css">
-/* tt-hero: Travotech margins + border-radius + full-bleed slide image coverage */
-:root{ --tt-hero-mx:clamp(12px,3vw,36px); --tt-hero-my:14px; --tt-hero-radius:16px; --tt-hero-pt:48px; --tt-hero-pb:48px; }
+/* tt-hero: aligned with green header edges, zero bottom blue/white strip */
+:root{ --tt-hero-mx:0px; --tt-hero-my:10px; --tt-hero-radius:14px; --tt-hero-pt:44px; --tt-hero-pb:44px; }
 body, .site, .site-main, main.hp{ background:#ffffff !important; background-image:none !important; }
 .tt-hero{
   position:relative;
-  margin:var(--tt-hero-my) var(--tt-hero-mx);
+  width:auto;
+  max-width:var(--container-max, 1340px);
+  margin:var(--tt-hero-my) auto;
   padding:0;
   border-radius:var(--tt-hero-radius);
-  background:transparent !important;
+  background:#0b2436 !important;
+  background-image:none !important;
   color:#fff;
   overflow:hidden;
-  box-shadow:0 12px 32px rgba(0,0,0,.14);
+  box-shadow:0 10px 28px rgba(0,0,0,.12);
 }
+@media (max-width:1400px){
+  .tt-hero{ max-width:none; margin:var(--tt-hero-my) clamp(12px,2vw,28px); }
+}
+.tt-hero::after{ content:none !important; display:none !important; }
 .tt-hero .tt-track{
-  display:grid;
+  position:relative;
+  display:block;
   width:100%;
-  height:clamp(400px,50vh,520px);
+  height:clamp(390px,48vh,500px);
+  overflow:hidden;
 }
 .tt-hero .tt-slide{
-  grid-area:1 / 1;
-  position:relative;
+  position:absolute;
+  inset:0;
   display:flex;
   align-items:center;
   width:100%;
@@ -441,7 +450,7 @@ body, .site, .site-main, main.hp{ background:#ffffff !important; background-imag
   overflow:hidden;
   opacity:0;
   visibility:hidden;
-  transition:opacity .7s ease, visibility .7s ease;
+  transition:opacity .65s ease, visibility .65s ease;
 }
 .tt-hero .tt-slide.is-active{ opacity:1; visibility:visible; z-index:1; }
 .tt-hero .tt-bg{
@@ -453,15 +462,13 @@ body, .site, .site-main, main.hp{ background:#ffffff !important; background-imag
   object-fit:cover !important;
   object-position:center center !important;
   display:block;
-  border-radius:var(--tt-hero-radius);
 }
 .tt-hero .tt-slide::before{
   content:"";
   position:absolute;
   inset:0;
   z-index:1;
-  border-radius:var(--tt-hero-radius);
-  background:linear-gradient(90deg, rgba(7,24,48,.58) 0%, rgba(7,24,48,.26) 55%, rgba(7,24,48,.05) 100%) !important;
+  background:linear-gradient(90deg, rgba(7,24,48,.62) 0%, rgba(7,24,48,.28) 55%, rgba(7,24,48,.05) 100%) !important;
 }
 .tt-hero .hp-wrap{
   position:relative;
@@ -515,7 +522,6 @@ body, .site, .site-main, main.hp{ background:#ffffff !important; background-imag
   align-items:center;
   justify-content:center;
   font-size:14px;
-  transition:background .2s, border-color .2s;
 }
 .tt-hero .tt-prev{ left:14px; }
 .tt-hero .tt-next{ right:14px; }
@@ -538,7 +544,6 @@ body, .site, .site-main, main.hp{ background:#ffffff !important; background-imag
   border-radius:6px;
   background:rgba(255,255,255,.65);
   cursor:pointer;
-  transition:width .25s, background .25s;
 }
 .tt-hero .tt-dot.is-on{ width:26px; background:#fff; }
 @media (max-width:1100px){ .tt-hero .tt-arrow{ display:none; } }
@@ -546,13 +551,12 @@ body, .site, .site-main, main.hp{ background:#ffffff !important; background-imag
   .tt-hero .tt-slide::before{ background:linear-gradient(180deg, rgba(7,24,48,.48) 0%, rgba(7,24,48,.24) 100%) !important; }
 }
 @media (max-width:640px){
-  :root{ --tt-hero-mx:10px; --tt-hero-my:10px; --tt-hero-radius:12px; --tt-hero-pt:32px; --tt-hero-pb:32px; }
+  :root{ --tt-hero-my:10px; --tt-hero-radius:12px; --tt-hero-pt:32px; --tt-hero-pb:32px; }
+  .tt-hero{ margin:var(--tt-hero-my) 10px; }
   .tt-hero .tt-track{ height:auto; min-height:360px; }
-  .tt-hero .tt-slide{ height:auto !important; min-height:360px !important; }
+  .tt-hero .tt-slide{ position:relative; height:auto !important; min-height:360px !important; }
+  .tt-hero .tt-slide:not(.is-active){ display:none; }
   .tt-hero .tt-copy{ max-width:none; margin:0 auto; text-align:center; }
-  .tt-hero .tt-eyebrow{ font-size:11px; margin-bottom:8px; }
-  .tt-hero .tt-title{ font-size:clamp(1.45rem,6.4vw,1.8rem); margin-bottom:8px; }
-  .tt-hero .tt-text{ margin:0 auto 16px; font-size:.95rem; line-height:1.55; }
   .tt-hero .tt-btns{ flex-direction:column; align-items:stretch; justify-content:center; gap:10px; }
   .tt-hero .tt-btns .hp-btn{ width:100%; padding:11px 18px; font-size:13px; }
   .tt-hero .tt-dots{ bottom:10px; }
