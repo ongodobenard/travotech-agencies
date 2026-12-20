@@ -408,24 +408,23 @@ section[aria-labelledby="hp-new-h"] .hp-card .hp-btn-sm{padding:7px 6px;font-siz
 </style>
 
 <style id="tt-hero-css">
-/* tt-hero: DevNovaTech-matched hero layout, no empty bottom bar, light overlay */
-:root{ --tt-hero-pt:48px; --tt-hero-pb:44px; --tt-hero-radius:16px; }
+/* tt-hero: Travotech margins + border-radius + full-bleed slide image coverage */
+:root{ --tt-hero-mx:clamp(12px,3vw,36px); --tt-hero-my:14px; --tt-hero-radius:16px; --tt-hero-pt:48px; --tt-hero-pb:48px; }
 body, .site, .site-main, main.hp{ background:#ffffff !important; background-image:none !important; }
 .tt-hero{
   position:relative;
-  width:100%;
-  margin:0;
+  margin:var(--tt-hero-my) var(--tt-hero-mx);
   padding:0;
-  background:#093c3c !important;
-  background-image:none !important;
+  border-radius:var(--tt-hero-radius);
+  background:transparent !important;
   color:#fff;
   overflow:hidden;
-  border-radius:0 0 var(--tt-hero-radius) var(--tt-hero-radius);
+  box-shadow:0 12px 32px rgba(0,0,0,.14);
 }
 .tt-hero .tt-track{
   display:grid;
   width:100%;
-  min-height:clamp(420px,54vh,560px);
+  height:clamp(400px,50vh,520px);
 }
 .tt-hero .tt-slide{
   grid-area:1 / 1;
@@ -433,11 +432,12 @@ body, .site, .site-main, main.hp{ background:#ffffff !important; background-imag
   display:flex;
   align-items:center;
   width:100%;
-  height:100%;
-  min-height:clamp(420px,54vh,560px);
+  height:100% !important;
+  min-height:100% !important;
   margin:0 !important;
   padding-top:var(--tt-hero-pt);
   padding-bottom:var(--tt-hero-pb);
+  border-radius:var(--tt-hero-radius);
   overflow:hidden;
   opacity:0;
   visibility:hidden;
@@ -450,16 +450,18 @@ body, .site, .site-main, main.hp{ background:#ffffff !important; background-imag
   width:100% !important;
   height:100% !important;
   max-width:none !important;
-  object-fit:cover;
-  object-position:right center;
+  object-fit:cover !important;
+  object-position:center center !important;
   display:block;
+  border-radius:var(--tt-hero-radius);
 }
 .tt-hero .tt-slide::before{
   content:"";
   position:absolute;
   inset:0;
   z-index:1;
-  background:linear-gradient(90deg, rgba(7,24,48,.66) 0%, rgba(7,24,48,.34) 50%, rgba(7,24,48,.08) 100%) !important;
+  border-radius:var(--tt-hero-radius);
+  background:linear-gradient(90deg, rgba(7,24,48,.58) 0%, rgba(7,24,48,.26) 55%, rgba(7,24,48,.05) 100%) !important;
 }
 .tt-hero .hp-wrap{
   position:relative;
@@ -506,7 +508,7 @@ body, .site, .site-main, main.hp{ background:#ffffff !important; background-imag
   height:40px;
   border-radius:50%;
   border:1px solid rgba(255,255,255,.55);
-  background:rgba(7,24,48,.4);
+  background:rgba(7,24,48,.35);
   color:#fff;
   cursor:pointer;
   display:flex;
@@ -522,7 +524,7 @@ body, .site, .site-main, main.hp{ background:#ffffff !important; background-imag
   position:absolute;
   left:0;
   right:0;
-  bottom:14px;
+  bottom:12px;
   z-index:5;
   display:flex;
   justify-content:center;
@@ -534,18 +536,19 @@ body, .site, .site-main, main.hp{ background:#ffffff !important; background-imag
   padding:0;
   border:0;
   border-radius:6px;
-  background:rgba(255,255,255,.55);
+  background:rgba(255,255,255,.65);
   cursor:pointer;
   transition:width .25s, background .25s;
 }
 .tt-hero .tt-dot.is-on{ width:26px; background:#fff; }
 @media (max-width:1100px){ .tt-hero .tt-arrow{ display:none; } }
 @media (max-width:900px){
-  .tt-hero .tt-slide::before{ background:linear-gradient(180deg, rgba(7,24,48,.54) 0%, rgba(7,24,48,.30) 100%) !important; }
+  .tt-hero .tt-slide::before{ background:linear-gradient(180deg, rgba(7,24,48,.48) 0%, rgba(7,24,48,.24) 100%) !important; }
 }
 @media (max-width:640px){
-  :root{ --tt-hero-pt:34px; --tt-hero-pb:32px; --tt-hero-radius:14px; }
-  .tt-hero .tt-track, .tt-hero .tt-slide{ min-height:360px; }
+  :root{ --tt-hero-mx:10px; --tt-hero-my:10px; --tt-hero-radius:12px; --tt-hero-pt:32px; --tt-hero-pb:32px; }
+  .tt-hero .tt-track{ height:auto; min-height:360px; }
+  .tt-hero .tt-slide{ height:auto !important; min-height:360px !important; }
   .tt-hero .tt-copy{ max-width:none; margin:0 auto; text-align:center; }
   .tt-hero .tt-eyebrow{ font-size:11px; margin-bottom:8px; }
   .tt-hero .tt-title{ font-size:clamp(1.45rem,6.4vw,1.8rem); margin-bottom:8px; }
