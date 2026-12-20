@@ -408,32 +408,144 @@ section[aria-labelledby="hp-new-h"] .hp-card .hp-btn-sm{padding:7px 6px;font-siz
 </style>
 
 <style id="tt-hero-css">
-/* tt-hero: clean white outer frame, rounded hero card, light scrim */
-:root{ --tt-hero-mx:clamp(12px,3vw,36px); --tt-hero-my:16px; --tt-hero-radius:16px; --tt-hero-pt:52px; --tt-hero-pb:48px; }
-body, .site, .site-main, main.hp{ background:#ffffff !important; }
-.tt-hero{ position:relative; margin:var(--tt-hero-my) var(--tt-hero-mx); border-radius:var(--tt-hero-radius); background:transparent !important; color:#fff; overflow:hidden; box-shadow:0 12px 32px rgba(0,0,0,.14); }
-.tt-hero .tt-track{ display:grid; }
-.tt-hero .tt-slide{ grid-area:1 / 1; position:relative; display:flex; align-items:center; min-height:420px; margin:0; padding-top:var(--tt-hero-pt); padding-bottom:var(--tt-hero-pb); border-radius:var(--tt-hero-radius); overflow:hidden; opacity:0; visibility:hidden; transition:opacity .7s ease, visibility .7s ease; }
+/* tt-hero: DevNovaTech-matched hero layout, no empty bottom bar, light overlay */
+:root{ --tt-hero-pt:48px; --tt-hero-pb:44px; --tt-hero-radius:16px; }
+body, .site, .site-main, main.hp{ background:#ffffff !important; background-image:none !important; }
+.tt-hero{
+  position:relative;
+  width:100%;
+  margin:0;
+  padding:0;
+  background:#093c3c !important;
+  background-image:none !important;
+  color:#fff;
+  overflow:hidden;
+  border-radius:0 0 var(--tt-hero-radius) var(--tt-hero-radius);
+}
+.tt-hero .tt-track{
+  display:grid;
+  width:100%;
+  min-height:clamp(420px,54vh,560px);
+}
+.tt-hero .tt-slide{
+  grid-area:1 / 1;
+  position:relative;
+  display:flex;
+  align-items:center;
+  width:100%;
+  height:100%;
+  min-height:clamp(420px,54vh,560px);
+  margin:0 !important;
+  padding-top:var(--tt-hero-pt);
+  padding-bottom:var(--tt-hero-pb);
+  overflow:hidden;
+  opacity:0;
+  visibility:hidden;
+  transition:opacity .7s ease, visibility .7s ease;
+}
 .tt-hero .tt-slide.is-active{ opacity:1; visibility:visible; z-index:1; }
-.tt-hero .tt-bg{ position:absolute; inset:0; width:100%; height:100%; max-width:none; object-fit:cover; object-position:right center; display:block; border-radius:var(--tt-hero-radius); }
-.tt-hero .tt-slide::before{ content:""; position:absolute; inset:0; z-index:1; border-radius:var(--tt-hero-radius); background:linear-gradient(90deg, rgba(7,24,48,.58) 0%, rgba(7,24,48,.28) 52%, rgba(7,24,48,.06) 100%) !important; }
-.tt-hero .hp-wrap{ position:relative; z-index:2; width:100%; margin-left:auto; margin-right:auto; }
+.tt-hero .tt-bg{
+  position:absolute;
+  inset:0;
+  width:100% !important;
+  height:100% !important;
+  max-width:none !important;
+  object-fit:cover;
+  object-position:right center;
+  display:block;
+}
+.tt-hero .tt-slide::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:1;
+  background:linear-gradient(90deg, rgba(7,24,48,.66) 0%, rgba(7,24,48,.34) 50%, rgba(7,24,48,.08) 100%) !important;
+}
+.tt-hero .hp-wrap{
+  position:relative;
+  z-index:2;
+  width:100%;
+  background:transparent !important;
+  background-image:none !important;
+}
 .tt-hero .tt-copy{ max-width:660px; text-align:left; }
-.tt-hero .tt-eyebrow{ display:block; margin-bottom:10px; font:700 12.5px/1.4 var(--th-fb,'Inter',system-ui,sans-serif); letter-spacing:.14em; text-transform:uppercase; color:#ff9e96; text-shadow:0 1px 8px rgba(0,0,0,.85); }
-.tt-hero .tt-title{ margin:0 0 12px; color:#fff; font-family:var(--th-fh,'Oswald','Arial Narrow',sans-serif); font-size:clamp(1.7rem,4vw,2.9rem); line-height:1.15; text-transform:uppercase; letter-spacing:.01em; text-shadow:0 2px 16px rgba(0,0,0,.85); }
-.tt-hero .tt-text{ margin:0 0 20px; max-width:600px; color:#fff; font-size:clamp(.98rem,1.5vw,1.12rem); line-height:1.65; text-shadow:0 1px 12px rgba(0,0,0,.85); }
+.tt-hero .tt-eyebrow{
+  display:block;
+  margin-bottom:10px;
+  font:700 12.5px/1.4 var(--th-fb,'Inter',system-ui,sans-serif);
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:#ff9e96;
+  text-shadow:0 1px 8px rgba(0,0,0,.85);
+}
+.tt-hero .tt-title{
+  margin:0 0 12px;
+  color:#fff;
+  font-family:var(--th-fh,'Oswald','Arial Narrow',sans-serif);
+  font-size:clamp(1.7rem,4vw,2.9rem);
+  line-height:1.15;
+  text-transform:uppercase;
+  letter-spacing:.01em;
+  text-shadow:0 2px 16px rgba(0,0,0,.85);
+}
+.tt-hero .tt-text{
+  margin:0 0 20px;
+  max-width:600px;
+  color:#fff;
+  font-size:clamp(.98rem,1.5vw,1.12rem);
+  line-height:1.65;
+  text-shadow:0 1px 12px rgba(0,0,0,.85);
+}
 .tt-hero .tt-btns{ display:flex; flex-wrap:wrap; gap:12px; justify-content:flex-start; }
-.tt-hero .tt-arrow{ position:absolute; top:50%; transform:translateY(-50%); z-index:5; width:40px; height:40px; border-radius:50%; border:1px solid rgba(255,255,255,.55); background:rgba(7,24,48,.35); color:#fff; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:14px; transition:background .2s, border-color .2s; }
-.tt-hero .tt-prev{ left:14px; } .tt-hero .tt-next{ right:14px; }
+.tt-hero .tt-arrow{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  z-index:5;
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,.55);
+  background:rgba(7,24,48,.4);
+  color:#fff;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:14px;
+  transition:background .2s, border-color .2s;
+}
+.tt-hero .tt-prev{ left:14px; }
+.tt-hero .tt-next{ right:14px; }
 .tt-hero .tt-arrow:hover{ background:var(--th-red,#e53935); border-color:var(--th-red,#e53935); }
-.tt-hero .tt-dots{ position:absolute; left:0; right:0; bottom:14px; z-index:5; display:flex; justify-content:center; gap:8px; }
-.tt-hero .tt-dot{ width:9px; height:9px; padding:0; border:0; border-radius:6px; background:rgba(255,255,255,.55); cursor:pointer; transition:width .25s, background .25s; }
+.tt-hero .tt-dots{
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:14px;
+  z-index:5;
+  display:flex;
+  justify-content:center;
+  gap:8px;
+}
+.tt-hero .tt-dot{
+  width:9px;
+  height:9px;
+  padding:0;
+  border:0;
+  border-radius:6px;
+  background:rgba(255,255,255,.55);
+  cursor:pointer;
+  transition:width .25s, background .25s;
+}
 .tt-hero .tt-dot.is-on{ width:26px; background:#fff; }
 @media (max-width:1100px){ .tt-hero .tt-arrow{ display:none; } }
-@media (max-width:900px){ .tt-hero .tt-slide::before{ background:linear-gradient(180deg, rgba(7,24,48,.48) 0%, rgba(7,24,48,.28) 100%) !important; } }
+@media (max-width:900px){
+  .tt-hero .tt-slide::before{ background:linear-gradient(180deg, rgba(7,24,48,.54) 0%, rgba(7,24,48,.30) 100%) !important; }
+}
 @media (max-width:640px){
-  :root{ --tt-hero-mx:10px; --tt-hero-my:10px; --tt-hero-radius:12px; --tt-hero-pt:34px; --tt-hero-pb:30px; }
-  .tt-hero .tt-slide{ min-height:340px; }
+  :root{ --tt-hero-pt:34px; --tt-hero-pb:32px; --tt-hero-radius:14px; }
+  .tt-hero .tt-track, .tt-hero .tt-slide{ min-height:360px; }
   .tt-hero .tt-copy{ max-width:none; margin:0 auto; text-align:center; }
   .tt-hero .tt-eyebrow{ font-size:11px; margin-bottom:8px; }
   .tt-hero .tt-title{ font-size:clamp(1.45rem,6.4vw,1.8rem); margin-bottom:8px; }
@@ -447,7 +559,6 @@ body, .site, .site-main, main.hp{ background:#ffffff !important; }
 @media (prefers-reduced-motion:reduce){ .tt-hero .tt-slide{ transition:none; } }
 </style>
 <main class="hp" id="main">
-
     <!-- tt-hero -->
 <?php
 $tt_dir    = get_template_directory() . '/assets/js/images/';
@@ -531,7 +642,7 @@ $tt_slides = array(
   play();
 })();
 </script>
-<!-- /tt-hero -->
+    <!-- /tt-hero -->
 
     <!-- TRUST STRIP -->
     <section class="hp-trust" aria-label="Why buy from Travotech">
