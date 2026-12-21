@@ -956,49 +956,44 @@ if ( $ofr_on ) : ?>
     });
 })();
 </script>
-<style id="tt-hero-final-override">
+<style id="tt-hero-mobile-fix">
+/* Clean responsive hero: no clipping, no button overlap, tight gap */
 html body .tt-hero {
   position: relative !important;
   max-width: 1280px !important;
-  margin: 12px auto !important;
+  margin: 8px auto 12px !important;
   padding: 0 !important;
   border-radius: 14px !important;
-  background: transparent !important;
   overflow: hidden !important;
-  box-shadow: 0 10px 28px rgba(0,0,0,.12) !important;
-}
-@media (max-width: 1320px) {
-  html body .tt-hero { margin: 12px 16px !important; }
+  background: #0b2436 !important;
+  box-shadow: 0 8px 24px rgba(0,0,0,.10) !important;
 }
 html body .tt-hero .tt-track {
   position: relative !important;
-  display: block !important;
+  display: grid !important;
   width: 100% !important;
-  height: clamp(380px, 46vh, 480px) !important;
+  height: clamp(390px, 46vh, 480px) !important;
   min-height: 0 !important;
   margin: 0 !important;
   padding: 0 !important;
-  overflow: hidden !important;
-  background: transparent !important;
 }
 html body .tt-hero .tt-slide {
-  position: absolute !important;
-  top: 0 !important;
-  right: 0 !important;
-  bottom: 0 !important;
-  left: 0 !important;
+  grid-area: 1 / 1 !important;
+  position: relative !important;
+  inset: auto !important;
   width: 100% !important;
   height: 100% !important;
   min-height: 0 !important;
   margin: 0 !important;
-  padding: 36px 0 !important;
+  padding: 36px 0 44px !important;
   display: flex !important;
   align-items: center !important;
   overflow: hidden !important;
-  border-radius: 14px !important;
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity .6s ease, visibility .6s ease;
+}
+html body .tt-hero .tt-slide:not(.is-active) {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
 }
 html body .tt-hero .tt-slide.is-active {
   opacity: 1 !important;
@@ -1007,16 +1002,12 @@ html body .tt-hero .tt-slide.is-active {
 }
 html body .tt-hero .tt-bg {
   position: absolute !important;
-  top: 0 !important;
-  left: 0 !important;
+  inset: 0 !important;
   width: 100% !important;
   height: 100% !important;
   max-width: none !important;
   object-fit: cover !important;
   object-position: center center !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  display: block !important;
   z-index: 0 !important;
 }
 html body .tt-hero .tt-slide::before {
@@ -1024,85 +1015,87 @@ html body .tt-hero .tt-slide::before {
   position: absolute !important;
   inset: 0 !important;
   z-index: 1 !important;
-  background: linear-gradient(90deg, rgba(7,24,48,.62) 0%, rgba(7,24,48,.26) 55%, rgba(7,24,48,.05) 100%) !important;
+  background: linear-gradient(90deg, rgba(7,24,48,.62) 0%, rgba(7,24,48,.28) 55%, rgba(7,24,48,.06) 100%) !important;
 }
 html body .tt-hero .hp-wrap {
   position: relative !important;
   z-index: 2 !important;
   width: 100% !important;
-  background: transparent !important;
 }
-html body .tt-hero .tt-arrow {
-  position: absolute !important;
-  top: 50% !important;
-  transform: translateY(-50%) !important;
-  z-index: 10 !important;
-  width: 40px !important;
-  height: 40px !important;
-  margin: 0 !important;
-  border-radius: 50% !important;
-  border: 1px solid rgba(255,255,255,.55) !important;
-  background: rgba(7,24,48,.4) !important;
-  color: #fff !important;
+html body .tt-hero .tt-btns {
   display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 12px !important;
   align-items: center !important;
-  justify-content: center !important;
-  cursor: pointer !important;
 }
-html body .tt-hero .tt-prev { left: 14px !important; right: auto !important; }
-html body .tt-hero .tt-next { right: 14px !important; left: auto !important; }
+html body .tt-hero .tt-btns .hp-btn {
+  width: auto !important;
+  min-height: 44px !important;
+  padding: 11px 20px !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+}
 html body .tt-hero .tt-dots {
-  position: absolute !important;
-  left: 0 !important;
-  right: 0 !important;
-  bottom: 14px !important;
+  bottom: 10px !important;
   z-index: 10 !important;
-  display: flex !important;
-  justify-content: center !important;
-  gap: 8px !important;
-  margin: 0 !important;
-  padding: 0 !important;
 }
-@media (max-width: 640px) {
-  html body .tt-hero { margin: 10px 10px !important; border-radius: 12px !important; }
-  html body .tt-hero .tt-track { height: 360px !important; }
-  html body .tt-hero .tt-arrow { display: none !important; }
+
+/* Mobile: auto height so nothing clips or collides */
+@media (max-width: 768px) {
+  html body .tt-hero {
+    margin: 6px 10px 10px !important;
+    border-radius: 12px !important;
+  }
+  html body .tt-hero .tt-track {
+    display: block !important;
+    height: auto !important;
+  }
+  html body .tt-hero .tt-slide {
+    display: none !important;
+    height: auto !important;
+    padding: 28px 0 42px !important;
+  }
+  html body .tt-hero .tt-slide.is-active {
+    display: flex !important;
+  }
+  html body .tt-hero .tt-copy {
+    text-align: center !important;
+    max-width: none !important;
+  }
+  html body .tt-hero .tt-eyebrow {
+    font-size: 11px !important;
+    margin-bottom: 6px !important;
+  }
+  html body .tt-hero .tt-title {
+    font-size: clamp(1.45rem, 6.2vw, 1.9rem) !important;
+    margin-bottom: 8px !important;
+  }
+  html body .tt-hero .tt-text {
+    font-size: 0.94rem !important;
+    line-height: 1.5 !important;
+    margin-bottom: 16px !important;
+  }
+  html body .tt-hero .tt-btns {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+  }
+  html body .tt-hero .tt-btns .hp-btn {
+    width: 100% !important;
+    white-space: normal !important;
+  }
+  html body .tt-hero .tt-arrow {
+    display: none !important;
+  }
 }
-</style>
-<style id="tt-hero-gap-override">
-/* Tighten gap between hero and next section on desktop & mobile */
-html body .tt-hero {
-  margin-top: 8px !important;
-  margin-bottom: 10px !important;
-}
+
+/* Tighten gap to trust strip */
 html body .tt-hero + section,
 html body .tt-hero + div,
 html body .tt-hero + .hp-trust,
 html body .tt-hero + .trust-strip {
   margin-top: 0 !important;
-  padding-top: 10px !important;
-}
-html body .hp-trust ul li,
-html body .trust-strip .container {
-  padding-top: 10px !important;
-  padding-bottom: 10px !important;
-}
-@media (max-width: 640px) {
-  html body .tt-hero {
-    margin-top: 6px !important;
-    margin-bottom: 8px !important;
-  }
-  html body .tt-hero + section,
-  html body .tt-hero + div,
-  html body .tt-hero + .hp-trust,
-  html body .tt-hero + .trust-strip {
-    margin-top: 0 !important;
-    padding-top: 6px !important;
-  }
-  html body .hp-trust ul li {
-    padding-top: 8px !important;
-    padding-bottom: 8px !important;
-  }
+  padding-top: 8px !important;
 }
 </style>
 <?php get_footer(); ?>
