@@ -499,6 +499,146 @@ html body .rp-hero h1{font-size:clamp(1.5rem,3vw,2.3rem) !important;margin:0 0 1
 </style>
 <?php wp_head(); ?>
 <script src="<?php echo esc_url( get_template_directory_uri() ); ?>/assets/js/live-search.js?v=1" defer></script>
+<style id="tt-unify-v1">
+/* tt-unify-v1 : every hero uses the home hero design, small gaps after heroes, fixed top of the mobile menu */
+:root{ --tt-u-r:14px; --tt-u-my:10px; }
+
+/* 1. same card for every hero */
+html body main.ab .ab-hero.ab-hero,
+html body main.sh .sh-hero.sh-hero,
+html body main.tm .tm-hero.tm-hero,
+html body main.rp .rp-hero.rp-hero,
+html body main.pj .pj-top.pj-top,
+html body main.ct .ct-top.ct-top,
+html body .privacy-policy-page .pp-banner.pp-banner,
+html body .hp-hero.hp-hero{
+  position:relative;
+  width:auto;
+  max-width:var(--container-max,1340px);
+  margin:var(--tt-u-my) auto !important;
+  border-radius:var(--tt-u-r) !important;
+  overflow:hidden !important;
+  box-shadow:0 10px 28px rgba(0,0,0,.12) !important;
+}
+@media (max-width:1400px){
+  html body main.ab .ab-hero.ab-hero,
+html body main.sh .sh-hero.sh-hero,
+html body main.tm .tm-hero.tm-hero,
+html body main.rp .rp-hero.rp-hero,
+html body main.pj .pj-top.pj-top,
+html body main.ct .ct-top.ct-top,
+html body .privacy-policy-page .pp-banner.pp-banner,
+html body .hp-hero.hp-hero{ max-width:none; margin:var(--tt-u-my) clamp(12px,2vw,28px) !important; }
+}
+@media (max-width:640px){
+  html body main.ab .ab-hero.ab-hero,
+html body main.sh .sh-hero.sh-hero,
+html body main.tm .tm-hero.tm-hero,
+html body main.rp .rp-hero.rp-hero,
+html body main.pj .pj-top.pj-top,
+html body main.ct .ct-top.ct-top,
+html body .privacy-policy-page .pp-banner.pp-banner,
+html body .hp-hero.hp-hero{ margin:var(--tt-u-my) 10px !important; border-radius:12px !important; }
+}
+
+/* 2. same heading and paragraph style */
+html body main.ab .ab-hero.ab-hero h1,
+html body main.sh .sh-hero.sh-hero h1,
+html body main.tm .tm-hero.tm-hero h1,
+html body main.rp .rp-hero.rp-hero h1,
+html body main.pj .pj-top.pj-top h1,
+html body main.ct .ct-band.ct-band h1,
+html body .privacy-policy-page .pp-banner.pp-banner .pp-title{
+  font-family:var(--th-fh,'Oswald','Arial Narrow',sans-serif) !important;
+  text-transform:uppercase !important;
+  letter-spacing:.01em !important;
+  line-height:1.15 !important;
+  color:#fff !important;
+  font-size:clamp(1.5rem,3.4vw,2.6rem) !important;
+  text-shadow:0 2px 16px rgba(0,0,0,.85) !important;
+  margin:0 0 12px !important;
+  text-align:left !important;
+}
+html body main.ct .ct-band.ct-band h1{ font-size:clamp(2rem,4.6vw,3.2rem) !important; }
+html body main.ct .ct-band.ct-band h1 small{ text-transform:none !important; letter-spacing:0 !important; text-shadow:0 1px 10px rgba(0,0,0,.8) !important; }
+html body main.ab .ab-hero.ab-hero p,
+html body main.sh .sh-hero.sh-hero p,
+html body main.tm .tm-hero.tm-hero p,
+html body main.rp .rp-hero.rp-hero p,
+html body main.pj .pj-top.pj-top p{
+  color:#fff !important;
+  text-shadow:0 1px 12px rgba(0,0,0,.85) !important;
+  text-align:left !important;
+  font-size:clamp(.95rem,1.5vw,1.1rem) !important;
+  line-height:1.65 !important;
+}
+html body main.tm .tm-hero-line, html body main.rp .rp-hero-line, html body main.pj .pj-line, html body main.ab .ab-hero-line{
+  margin:0 0 14px !important; width:70px; height:4px; border-radius:2px; background:var(--th-red,#e53935);
+}
+
+/* 3. about: picture hero, text on the left with the home overlay */
+html body main.ab .ab-hero.ab-hero{
+  display:flex !important; align-items:center !important; justify-content:flex-start !important;
+  height:auto !important; min-height:clamp(240px,26vw,340px) !important; text-align:left !important;
+}
+html body main.ab .ab-hero.ab-hero::before{ background:linear-gradient(90deg,rgba(7,24,48,.62) 0%,rgba(7,24,48,.28) 55%,rgba(7,24,48,.05) 100%) !important; }
+html body main.ab .ab-hero.ab-hero::after{ display:none !important; }
+html body main.ab .ab-hero-in.ab-hero-in{
+  max-width:720px !important; margin:0 !important; padding:34px clamp(18px,4vw,48px) !important; text-align:left !important;
+  background:none !important; -webkit-backdrop-filter:none !important; backdrop-filter:none !important;
+}
+html body main.ab .ab-hero.ab-hero p{ margin:0 !important; max-width:620px !important; }
+
+/* 4. shop: same overlay, the dark box becomes plain text */
+html body main.sh .sh-hero.sh-hero{ min-height:clamp(220px,24vw,300px) !important; }
+html body main.sh .sh-hero.sh-hero::before{
+  content:""; position:absolute; inset:0; z-index:1;
+  background:linear-gradient(90deg,rgba(7,24,48,.62) 0%,rgba(7,24,48,.28) 55%,rgba(7,24,48,.05) 100%);
+}
+html body main.sh .sh-hero-in.sh-hero-in{ position:relative; z-index:2; max-width:none !important; margin:0 !important; padding:28px clamp(18px,4vw,48px) !important; }
+html body main.sh .sh-hero-box{ background:none !important; border-left:0 !important; border-radius:0 !important; padding:0 !important; max-width:620px !important; }
+html body main.sh .sh-hero.sh-hero p{ margin:0 !important; }
+
+/* 5. terms, refund, projects, privacy: same padding and left aligned text */
+html body main.tm .tm-hero-in.tm-hero-in,
+html body main.rp .rp-hero-in.rp-hero-in{ max-width:none !important; margin:0 !important; padding:clamp(26px,4.2vw,48px) clamp(18px,4vw,48px) !important; }
+html body main.pj .pj-top.pj-top{ padding:0 !important; }
+html body main.pj .pj-top-in.pj-top-in{ max-width:none !important; margin:0 !important; padding:clamp(24px,3.6vw,42px) clamp(18px,4vw,48px) !important; }
+html body .privacy-policy-page .pp-banner.pp-banner{
+  background:var(--th-dk,#093c3c) !important; text-align:left !important;
+  padding:clamp(28px,4.5vw,48px) 0 !important; min-height:clamp(150px,16vw,200px);
+}
+html body .privacy-policy-page .pp-banner.pp-banner > div{ max-width:none !important; margin:0 !important; padding:0 clamp(18px,4vw,48px) !important; }
+
+/* 6. old index hero: same overlay as the home slider */
+html body .hp-hero.hp-hero{ min-height:clamp(340px,48vh,480px) !important; }
+html body .hp-hero.hp-hero::before{ background:linear-gradient(90deg,rgba(7,24,48,.62) 0%,rgba(7,24,48,.28) 55%,rgba(7,24,48,.05) 100%) !important; }
+html body .hp-hero.hp-hero > img{ object-position:center center !important; }
+
+/* 7. phones and tablets: lighter overlay so the picture shows */
+@media (max-width:900px){
+  html body main.ab .ab-hero.ab-hero::before,
+  html body main.sh .sh-hero.sh-hero::before,
+  html body .hp-hero.hp-hero::before{ background:linear-gradient(180deg,rgba(7,24,48,.5) 0%,rgba(7,24,48,.3) 100%) !important; }
+}
+@media (max-width:640px){
+  html body main.ab .ab-hero.ab-hero{ min-height:230px !important; }
+  html body main.sh .sh-hero.sh-hero{ min-height:200px !important; }
+}
+
+/* 8. small gap after every hero (desktop, tablet, phone) */
+html body main.ab .ab-hero + .ab-sec{ padding-top:clamp(18px,3vw,30px) !important; }
+html body main.tm .tm-sum, html body main.rp .rp-sum, html body main.pj .pj-sum{ margin-top:14px !important; }
+html body main.tm .tm-layout, html body main.rp .rp-layout{ padding-top:clamp(16px,2.5vw,26px) !important; }
+html body main.sh .sh-wrap{ padding-top:clamp(8px,1.6vw,16px) !important; }
+html body main.pj .pj-wrap + .pj-sec{ padding-top:clamp(20px,3vw,34px) !important; }
+html body .privacy-policy-page .pp-content{ padding-top:clamp(18px,3vw,30px) !important; }
+html body main.ct .ct-top.ct-top{ margin-bottom:12px !important; }
+html body .tt-hero{ margin-bottom:var(--tt-u-my) !important; }
+
+/* 9. mobile menu: the logo bar and the flag line stay fixed, only the links scroll */
+html body .th-mtop{ position:sticky; top:0; z-index:30; background:#fff; box-shadow:0 2px 10px rgba(9,60,60,.14); }
+</style>
 </head>
 <body <?php body_class(); ?>>
 
@@ -530,11 +670,11 @@ html body .rp-hero h1{font-size:clamp(1.5rem,3vw,2.3rem) !important;margin:0 0 1
 <!-- ==================== MOBILE DRAWER ==================== -->
 <div class="th-movl" id="thOvl"></div>
 <nav class="th-mnav" id="thMnav" aria-label="Mobile navigation">
-    <div class="th-mhead">
+    <div class="th-mtop"><div class="th-mhead">
         <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="th-logo" style="padding:0;border:0;background:none;"><span class="th-logo-box"><img src="<?php echo esc_url( $th_logo ); ?>" alt="<?php bloginfo( 'name' ); ?>"></span></a>
         <button class="th-mclose" id="thMclose" aria-label="Close menu">&#x2715;</button>
     </div>
-    <div class="th-mflag"><?php echo $th_flag; ?> Delivery in Nairobi, Thika &amp; across Kenya</div>
+    <div class="th-mflag"><?php echo $th_flag; ?> Delivery in Nairobi, Thika &amp; across Kenya</div></div>
 
     <details>
         <summary>Shop By Category</summary>

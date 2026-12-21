@@ -565,6 +565,38 @@ body, .site, .site-main, main.hp{ background:#ffffff !important; background-imag
 }
 @media (prefers-reduced-motion:reduce){ .tt-hero .tt-slide{ transition:none; } }
 </style>
+<style id="tt-hero-smooth-v1">
+/* tt-hero-smooth-v1 : smooth cross-fade, slow zoom and staggered text for the home slider */
+.tt-hero .tt-slide{ z-index:0; transition:opacity 1.2s cubic-bezier(.4,0,.2,1), visibility 0s linear 1.2s; }
+.tt-hero .tt-slide.is-active{ z-index:2; opacity:1; visibility:visible; transition:opacity 1.2s cubic-bezier(.4,0,.2,1), visibility 0s linear 0s; }
+.tt-hero .tt-slide.is-prev{ z-index:1; opacity:1; visibility:visible; transition:none; }
+
+.tt-hero .tt-bg{ transform:scale(1.07); transition:none; will-change:transform; }
+.tt-hero .tt-slide.is-active .tt-bg{ transform:scale(1); transition:transform 8s ease-out; }
+.tt-hero .tt-slide.is-prev .tt-bg{ transform:scale(1); transition:none; }
+
+.tt-hero .tt-copy > *{ opacity:0; transform:translateY(18px); transition:none; }
+.tt-hero .tt-slide.is-active .tt-copy > *{ opacity:1; transform:none; transition:opacity .8s ease, transform .8s ease; }
+.tt-hero .tt-slide.is-active .tt-copy > :nth-child(1){ transition-delay:.35s; }
+.tt-hero .tt-slide.is-active .tt-copy > :nth-child(2){ transition-delay:.45s; }
+.tt-hero .tt-slide.is-active .tt-copy > :nth-child(3){ transition-delay:.55s; }
+.tt-hero .tt-slide.is-active .tt-copy > :nth-child(4){ transition-delay:.65s; }
+.tt-hero .tt-slide.is-prev .tt-copy > *{ opacity:1; transform:none; transition:none; }
+
+.tt-hero .tt-dot{ transition:width .4s ease, background .4s ease; }
+.tt-hero .tt-arrow{ transition:background .25s ease, border-color .25s ease, transform .25s ease; }
+
+/* phones: slides are stacked in one grid cell, so they cross-fade too (before, the other slide was hidden with no transition) */
+@media (max-width:640px){
+  .tt-hero .tt-track{ display:grid !important; height:auto !important; min-height:0 !important; }
+  .tt-hero .tt-slide{ grid-area:1 / 1; position:relative !important; display:flex !important; height:auto !important; min-height:360px !important; }
+  .tt-hero .tt-slide:not(.is-active){ display:flex !important; }
+}
+@media (prefers-reduced-motion:reduce){
+  .tt-hero .tt-slide, .tt-hero .tt-slide.is-active, .tt-hero .tt-bg, .tt-hero .tt-copy > *{ transition:none !important; transform:none !important; }
+  .tt-hero .tt-copy > *{ opacity:1 !important; }
+}
+</style>
 <main class="hp" id="main">
     <!-- tt-hero -->
 <?php
@@ -624,10 +656,17 @@ $tt_slides = array(
 <script>
 (function () {
   var r = document.getElementById('tt-hero'); if (!r) { return; }
-  var s = [].slice.call(r.querySelectorAll('.tt-slide')), d = [].slice.call(r.querySelectorAll('.tt-dot')), i = 0, t = null;
+  var s = [].slice.call(r.querySelectorAll('.tt-slide')), d = [].slice.call(r.querySelectorAll('.tt-dot')), i = 0, t = null, lock = null;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function show(n) {
-    i = (n + s.length) % s.length;
+    var next = (n + s.length) % s.length;
+    if (next === i) { return; }
+    /* the slide we leave stays fully visible underneath while the new one fades in on top (no dark flash) */
+    s.forEach(function (el) { el.classList.remove('is-prev'); });
+    s[i].classList.add('is-prev');
+    clearTimeout(lock);
+    lock = setTimeout(function () { s.forEach(function (el) { el.classList.remove('is-prev'); }); }, 1300);
+    i = next;
     s.forEach(function (el, k) {
       var on = (k === i);
       el.classList.toggle('is-active', on);
