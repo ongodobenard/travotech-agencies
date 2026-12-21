@@ -1069,4 +1069,40 @@ html body .tt-hero .tt-dots {
   html body .tt-hero .tt-arrow { display: none !important; }
 }
 </style>
+<style id="tt-hero-gap-override">
+/* Tighten gap between hero and next section on desktop & mobile */
+html body .tt-hero {
+  margin-top: 8px !important;
+  margin-bottom: 10px !important;
+}
+html body .tt-hero + section,
+html body .tt-hero + div,
+html body .tt-hero + .hp-trust,
+html body .tt-hero + .trust-strip {
+  margin-top: 0 !important;
+  padding-top: 10px !important;
+}
+html body .hp-trust ul li,
+html body .trust-strip .container {
+  padding-top: 10px !important;
+  padding-bottom: 10px !important;
+}
+@media (max-width: 640px) {
+  html body .tt-hero {
+    margin-top: 6px !important;
+    margin-bottom: 8px !important;
+  }
+  html body .tt-hero + section,
+  html body .tt-hero + div,
+  html body .tt-hero + .hp-trust,
+  html body .tt-hero + .trust-strip {
+    margin-top: 0 !important;
+    padding-top: 6px !important;
+  }
+  html body .hp-trust ul li {
+    padding-top: 8px !important;
+    padding-bottom: 8px !important;
+  }
+}
+</style>
 <?php get_footer(); ?>
