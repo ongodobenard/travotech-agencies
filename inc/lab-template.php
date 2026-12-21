@@ -36,6 +36,7 @@ foreach ( $d['faq'] as $q => $a ) { $schema[] = array( '@type' => 'Question', 'n
 .lp-btn.wa{background:#25d366}
 .lp-answer{background:var(--th-lt);border:1px solid #cfeeee;border-radius:14px;padding:22px 26px;margin-top:28px}
 .lp-answer p{margin:0;font-size:1.08rem}
+.lp .tt-hero + .lp-wrap .lp-answer{margin-top:16px}
 .lp-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:22px 0}
 .lp-card{background:#fff;border:1px solid #d7f0f0;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;box-shadow:0 4px 16px rgba(9,60,60,.07)}
 .lp-card img{width:100%;height:200px;object-fit:contain;background:#f1fafa;border-radius:8px}
@@ -64,11 +65,27 @@ foreach ( $d['faq'] as $q => $a ) { $schema[] = array( '@type' => 'Question', 'n
 </style>
 <?php while ( have_posts() ) : the_post(); ?>
 <main class="lp">
-    <section class="lp-banner" style="background-image:linear-gradient(rgba(7,47,47,.76),rgba(7,47,47,.76)),url('<?php echo esc_url( $img ); ?>')">
-        <div class="lp-wrap">
-            <h1><?php the_title(); ?></h1>
-            <a class="lp-btn red" href="<?php echo esc_url( $cat_url ); ?>">Shop products</a>
-            <a class="lp-btn wa" href="<?php echo esc_url( $wa . rawurlencode( 'Hello, I need a quote for ' . get_the_title() ) ); ?>">Request a quote</a>
+    <?php
+    $tt_eyebrow = trim( wp_strip_all_tags( html_entity_decode( $d['menu'], ENT_QUOTES, 'UTF-8' ) ) );
+    $tt_parts   = preg_split( '/(?<=[.!?])\s+/', (string) $d['answer'], 2 );
+    $tt_text    = trim( (string) $tt_parts[0] ) . ' Quality assured products, expert advice and delivery across Kenya.';
+    ?>
+    <section class="tt-hero tt-hero--static" aria-label="<?php echo esc_attr( get_the_title() ); ?>">
+        <div class="tt-track">
+            <div class="tt-slide is-active">
+                <img class="tt-bg" src="<?php echo esc_url( $img ); ?>" alt="<?php echo esc_attr( $tt_eyebrow . ' supplied by Travotech Agencies in Kenya' ); ?>" width="1600" height="700" decoding="async" fetchpriority="high">
+                <div class="hp-wrap">
+                    <div class="tt-copy">
+                        <span class="tt-eyebrow"><?php echo esc_html( $tt_eyebrow ); ?></span>
+                        <h1 class="tt-title"><?php the_title(); ?></h1>
+                        <p class="tt-text"><?php echo esc_html( $tt_text ); ?></p>
+                        <div class="tt-btns">
+                            <a class="hp-btn hp-btn-red" href="<?php echo esc_url( $cat_url ); ?>"><i class="fa-solid fa-flask-vial" aria-hidden="true"></i> Shop products</a>
+                            <a class="hp-btn hp-btn-ghost" href="<?php echo esc_url( $wa . rawurlencode( 'Hello, I need a quote for ' . get_the_title() ) ); ?>" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Request a quote</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
     <div class="lp-wrap"><div class="lp-answer"><p><?php echo esc_html( $d['answer'] ); ?></p></div></div>

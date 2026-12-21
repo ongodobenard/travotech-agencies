@@ -639,6 +639,224 @@ html body .tt-hero{ margin-bottom:var(--tt-u-my) !important; }
 /* 9. mobile menu: the logo bar and the flag line stay fixed, only the links scroll */
 html body .th-mtop{ position:sticky; top:0; z-index:30; background:#fff; box-shadow:0 2px 10px rgba(9,60,60,.14); }
 </style>
+<style id="tt-hero-v3">
+/* tt-hero-v3 : shared hero card for the home slider and the lab pages. Lives in <head> so there is no layout jump on load. */
+html body main.hp{ background:#fff !important; background-image:none !important; }
+
+/* card: same as every other hero (radius, shadow, side margins) */
+html body .tt-hero.tt-hero{
+  --tt-h:clamp(360px,44vh,460px);
+  position:relative !important;
+  display:block !important;
+  width:auto !important;
+  max-width:var(--container-max,1340px) !important;
+  margin:10px auto !important;
+  padding:0 !important;
+  border-radius:14px !important;
+  overflow:hidden !important;
+  background:none !important;
+  background-image:none !important;
+  box-shadow:0 10px 28px rgba(0,0,0,.12) !important;
+  isolation:isolate;
+}
+html body .tt-hero.tt-hero::after{ content:none !important; display:none !important; }
+@media (max-width:1400px){
+  html body .tt-hero.tt-hero{ max-width:none !important; margin:10px clamp(12px,2vw,28px) !important; }
+}
+@media (max-width:640px){
+  html body .tt-hero.tt-hero{ --tt-h:340px; margin:10px !important; border-radius:12px !important; }
+}
+
+/* track: all slides share one grid cell, so the cell is as tall as the tallest slide and every slide fills it */
+html body .tt-hero.tt-hero .tt-track{
+  position:relative !important;
+  display:grid !important;
+  width:100% !important;
+  height:auto !important;
+  min-height:0 !important;
+  margin:0 !important;
+  padding:0 !important;
+  overflow:hidden !important;
+  background:none !important;
+}
+html body .tt-hero.tt-hero .tt-slide{
+  grid-area:1 / 1 !important;
+  position:relative !important;
+  inset:auto !important;
+  display:flex !important;
+  align-items:center !important;
+  width:auto !important;
+  height:auto !important;
+  min-height:var(--tt-h) !important;
+  margin:0 !important;
+  padding:34px 0 46px !important;
+  overflow:hidden !important;
+  border-radius:0 !important;
+  background:#0b2436 !important;
+  opacity:0 !important;
+  visibility:hidden !important;
+  z-index:0 !important;
+  pointer-events:none;
+  transition:opacity 1.2s cubic-bezier(.4,0,.2,1), visibility 0s linear 1.2s !important;
+}
+html body .tt-hero.tt-hero .tt-slide.is-prev{ opacity:1 !important; visibility:visible !important; z-index:1 !important; transition:none !important; }
+html body .tt-hero.tt-hero .tt-slide.is-active{
+  opacity:1 !important; visibility:visible !important; z-index:2 !important; pointer-events:auto;
+  transition:opacity 1.2s cubic-bezier(.4,0,.2,1), visibility 0s linear 0s !important;
+}
+
+/* picture fills the whole slide, slow zoom */
+html body .tt-hero.tt-hero .tt-bg{
+  position:absolute !important;
+  inset:0 !important;
+  width:100% !important;
+  height:100% !important;
+  max-width:none !important;
+  margin:0 !important;
+  padding:0 !important;
+  object-fit:cover !important;
+  object-position:center center !important;
+  display:block !important;
+  z-index:0 !important;
+  transform:scale(1.07);
+  transition:none;
+  will-change:transform;
+}
+html body .tt-hero.tt-hero .tt-slide.is-active .tt-bg{ transform:scale(1); transition:transform 8s ease-out; }
+html body .tt-hero.tt-hero .tt-slide.is-prev .tt-bg{ transform:scale(1); transition:none; }
+
+/* same overlay as the other heroes */
+html body .tt-hero.tt-hero .tt-slide::before{
+  content:"" !important;
+  position:absolute !important;
+  inset:0 !important;
+  z-index:1 !important;
+  background:linear-gradient(90deg,rgba(7,24,48,.62) 0%,rgba(7,24,48,.28) 55%,rgba(7,24,48,.05) 100%) !important;
+}
+@media (max-width:900px){
+  html body .tt-hero.tt-hero .tt-slide::before{ background:linear-gradient(180deg,rgba(7,24,48,.5) 0%,rgba(7,24,48,.3) 100%) !important; }
+}
+
+/* text */
+html body .tt-hero.tt-hero .hp-wrap{
+  position:relative !important;
+  z-index:2 !important;
+  width:100% !important;
+  max-width:none !important;
+  margin:0 !important;
+  padding:0 clamp(18px,4vw,48px) !important;
+  background:none !important;
+}
+html body .tt-hero.tt-hero .tt-copy{ max-width:660px; margin:0; text-align:left; }
+html body .tt-hero.tt-hero .tt-eyebrow{
+  display:block; margin:0 0 10px;
+  font:700 12.5px/1.4 var(--th-fb,'Inter',system-ui,sans-serif);
+  letter-spacing:.14em; text-transform:uppercase; color:#ff9e96; text-shadow:0 1px 8px rgba(0,0,0,.85);
+}
+html body .tt-hero.tt-hero .tt-title{
+  margin:0 0 12px; color:#fff;
+  font-family:var(--th-fh,'Oswald','Arial Narrow',sans-serif);
+  font-size:clamp(1.5rem,3.4vw,2.6rem); line-height:1.15; text-transform:uppercase; letter-spacing:.01em;
+  text-shadow:0 2px 16px rgba(0,0,0,.85);
+}
+html body .tt-hero.tt-hero .tt-text{
+  margin:0 0 20px; max-width:600px; color:#fff;
+  font-size:clamp(.95rem,1.5vw,1.1rem); line-height:1.65; text-shadow:0 1px 12px rgba(0,0,0,.85);
+}
+html body .tt-hero.tt-hero .tt-btns{ display:flex !important; flex-wrap:wrap !important; gap:12px !important; align-items:center !important; justify-content:flex-start !important; }
+html body .tt-hero.tt-hero .tt-btns .hp-btn{ width:auto !important; min-height:44px !important; padding:11px 20px !important; line-height:1.2 !important; white-space:nowrap !important; }
+
+/* buttons: styled here so they look the same on the home page and on the lab pages */
+html body .tt-hero.tt-hero .tt-btns .hp-btn{
+  display:inline-flex !important; align-items:center !important; justify-content:center !important; gap:8px !important;
+  border-radius:6px !important; text-decoration:none !important; cursor:pointer;
+  font:600 14px var(--th-fh,'Oswald','Arial Narrow',sans-serif) !important; letter-spacing:.04em !important; text-transform:uppercase !important;
+  color:#fff !important; background:var(--th-g,#22adb0) !important; border:2px solid var(--th-g,#22adb0) !important;
+  transition:background .2s ease, border-color .2s ease, color .2s ease;
+}
+html body .tt-hero.tt-hero .tt-btns .hp-btn:hover{ background:var(--th-dk,#093c3c) !important; border-color:var(--th-dk,#093c3c) !important; color:#fff !important; }
+html body .tt-hero.tt-hero .tt-btns .hp-btn-red{ background:var(--th-red,#e53935) !important; border-color:var(--th-red,#e53935) !important; }
+html body .tt-hero.tt-hero .tt-btns .hp-btn-red:hover{ background:#c62828 !important; border-color:#c62828 !important; }
+html body .tt-hero.tt-hero .tt-btns .hp-btn-ghost{ background:transparent !important; border-color:#fff !important; }
+html body .tt-hero.tt-hero .tt-btns .hp-btn-ghost:hover{ background:#fff !important; border-color:#fff !important; color:var(--th-dk,#093c3c) !important; }
+
+/* text slides in one line after another when a slide becomes active */
+html body .tt-hero.tt-hero .tt-copy > *{ opacity:0; transform:translateY(18px); transition:none; }
+html body .tt-hero.tt-hero .tt-slide.is-active .tt-copy > *{ opacity:1; transform:none; transition:opacity .8s ease, transform .8s ease; }
+html body .tt-hero.tt-hero .tt-slide.is-active .tt-copy > :nth-child(1){ transition-delay:.35s; }
+html body .tt-hero.tt-hero .tt-slide.is-active .tt-copy > :nth-child(2){ transition-delay:.45s; }
+html body .tt-hero.tt-hero .tt-slide.is-active .tt-copy > :nth-child(3){ transition-delay:.55s; }
+html body .tt-hero.tt-hero .tt-slide.is-active .tt-copy > :nth-child(4){ transition-delay:.65s; }
+html body .tt-hero.tt-hero .tt-slide.is-prev .tt-copy > *{ opacity:1; transform:none; transition:none; }
+
+/* arrows and dots sit on top of the picture (slider only) */
+html body .tt-hero.tt-hero .tt-arrow{
+  position:absolute !important;
+  top:50% !important;
+  bottom:auto !important;
+  transform:translateY(-50%) !important;
+  z-index:10 !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  width:40px !important;
+  height:40px !important;
+  margin:0 !important;
+  padding:0 !important;
+  border-radius:50% !important;
+  border:1px solid rgba(255,255,255,.55) !important;
+  background:rgba(7,24,48,.35) !important;
+  color:#fff !important;
+  font-size:14px !important;
+  cursor:pointer;
+  transition:background .25s ease, border-color .25s ease;
+}
+html body .tt-hero.tt-hero .tt-arrow:hover{ background:var(--th-red,#e53935) !important; border-color:var(--th-red,#e53935) !important; }
+html body .tt-hero.tt-hero .tt-prev{ left:14px !important; right:auto !important; }
+html body .tt-hero.tt-hero .tt-next{ right:14px !important; left:auto !important; }
+html body .tt-hero.tt-hero .tt-dots{
+  position:absolute !important;
+  left:0 !important; right:0 !important; bottom:12px !important; top:auto !important;
+  z-index:10 !important;
+  display:flex !important;
+  justify-content:center !important;
+  gap:8px !important;
+  margin:0 !important;
+  padding:0 !important;
+}
+html body .tt-hero.tt-hero .tt-dot{ width:9px; height:9px; padding:0; border:0; border-radius:6px; background:rgba(255,255,255,.65); cursor:pointer; transition:width .4s ease, background .4s ease; }
+html body .tt-hero.tt-hero .tt-dot.is-on{ width:26px; background:#fff; }
+@media (max-width:1100px){ html body .tt-hero.tt-hero .tt-arrow{ display:none !important; } }
+
+/* phones and small tablets: centred text, full width buttons, shorter padding */
+@media (max-width:768px){
+  html body .tt-hero.tt-hero .tt-slide{ padding:28px 0 40px !important; }
+  html body .tt-hero.tt-hero .tt-copy{ max-width:none; margin:0 auto; text-align:center; }
+  html body .tt-hero.tt-hero .tt-eyebrow{ font-size:11px; margin-bottom:6px; }
+  html body .tt-hero.tt-hero .tt-title{ font-size:clamp(1.4rem,6vw,1.8rem); margin-bottom:8px; }
+  html body .tt-hero.tt-hero .tt-text{ margin:0 auto 16px; font-size:.94rem; line-height:1.5; }
+  html body .tt-hero.tt-hero .tt-btns{ flex-direction:column !important; align-items:stretch !important; justify-content:center !important; gap:10px !important; }
+  html body .tt-hero.tt-hero .tt-btns .hp-btn{ width:100% !important; padding:11px 18px !important; font-size:13px !important; white-space:normal !important; }
+  html body .tt-hero.tt-hero .tt-dots{ bottom:10px !important; }
+  html body .tt-hero.tt-hero .tt-dot{ width:8px; height:8px; }
+  html body .tt-hero.tt-hero .tt-dot.is-on{ width:22px; }
+}
+
+/* lab pages: one picture, no slider, so no extra room for the dots */
+html body .tt-hero.tt-hero.tt-hero--static .tt-slide{ padding:40px 0 !important; }
+@media (max-width:768px){ html body .tt-hero.tt-hero.tt-hero--static .tt-slide{ padding:28px 0 !important; } }
+
+/* same small gap after the hero on desktop, tablet and phone */
+html body .hp-trust{ margin:0 !important; padding:0 !important; }
+html body .hp-trust ul{ margin:0 !important; padding:0 !important; }
+html body .hp-trust li{ padding:clamp(12px,1.6vw,18px) 12px !important; }
+@media (max-width:560px){ html body .hp-trust li{ padding:12px 8px !important; } }
+
+@media (prefers-reduced-motion:reduce){
+  html body .tt-hero.tt-hero .tt-slide, html body .tt-hero.tt-hero .tt-slide.is-active, html body .tt-hero.tt-hero .tt-bg, html body .tt-hero.tt-hero .tt-copy > *{ transition:none !important; transform:none !important; }
+  html body .tt-hero.tt-hero .tt-copy > *{ opacity:1 !important; }
+}
+</style>
 </head>
 <body <?php body_class(); ?>>
 
