@@ -407,196 +407,6 @@ section[aria-labelledby="hp-new-h"] .hp-card .hp-btn-sm{padding:7px 6px;font-siz
 @media (max-width:560px){.ofr-btns .hp-btn{width:100%;}}
 </style>
 
-<style id="tt-hero-css">
-/* tt-hero: aligned with green header edges, zero bottom blue/white strip */
-:root{ --tt-hero-mx:0px; --tt-hero-my:10px; --tt-hero-radius:14px; --tt-hero-pt:44px; --tt-hero-pb:44px; }
-body, .site, .site-main, main.hp{ background:#ffffff !important; background-image:none !important; }
-.tt-hero{
-  position:relative;
-  width:auto;
-  max-width:var(--container-max, 1340px);
-  margin:var(--tt-hero-my) auto;
-  padding:0;
-  border-radius:var(--tt-hero-radius);
-  background:#0b2436 !important;
-  background-image:none !important;
-  color:#fff;
-  overflow:hidden;
-  box-shadow:0 10px 28px rgba(0,0,0,.12);
-}
-@media (max-width:1400px){
-  .tt-hero{ max-width:none; margin:var(--tt-hero-my) clamp(12px,2vw,28px); }
-}
-.tt-hero::after{ content:none !important; display:none !important; }
-.tt-hero .tt-track{
-  position:relative;
-  display:block;
-  width:100%;
-  height:clamp(390px,48vh,500px);
-  overflow:hidden;
-}
-.tt-hero .tt-slide{
-  position:absolute;
-  inset:0;
-  display:flex;
-  align-items:center;
-  width:100%;
-  height:100% !important;
-  min-height:100% !important;
-  margin:0 !important;
-  padding-top:var(--tt-hero-pt);
-  padding-bottom:var(--tt-hero-pb);
-  border-radius:var(--tt-hero-radius);
-  overflow:hidden;
-  opacity:0;
-  visibility:hidden;
-  transition:opacity .65s ease, visibility .65s ease;
-}
-.tt-hero .tt-slide.is-active{ opacity:1; visibility:visible; z-index:1; }
-.tt-hero .tt-bg{
-  position:absolute;
-  inset:0;
-  width:100% !important;
-  height:100% !important;
-  max-width:none !important;
-  object-fit:cover !important;
-  object-position:center center !important;
-  display:block;
-}
-.tt-hero .tt-slide::before{
-  content:"";
-  position:absolute;
-  inset:0;
-  z-index:1;
-  background:linear-gradient(90deg, rgba(7,24,48,.62) 0%, rgba(7,24,48,.28) 55%, rgba(7,24,48,.05) 100%) !important;
-}
-.tt-hero .hp-wrap{
-  position:relative;
-  z-index:2;
-  width:100%;
-  background:transparent !important;
-  background-image:none !important;
-}
-.tt-hero .tt-copy{ max-width:660px; text-align:left; }
-.tt-hero .tt-eyebrow{
-  display:block;
-  margin-bottom:10px;
-  font:700 12.5px/1.4 var(--th-fb,'Inter',system-ui,sans-serif);
-  letter-spacing:.14em;
-  text-transform:uppercase;
-  color:#ff9e96;
-  text-shadow:0 1px 8px rgba(0,0,0,.85);
-}
-.tt-hero .tt-title{
-  margin:0 0 12px;
-  color:#fff;
-  font-family:var(--th-fh,'Oswald','Arial Narrow',sans-serif);
-  font-size:clamp(1.7rem,4vw,2.9rem);
-  line-height:1.15;
-  text-transform:uppercase;
-  letter-spacing:.01em;
-  text-shadow:0 2px 16px rgba(0,0,0,.85);
-}
-.tt-hero .tt-text{
-  margin:0 0 20px;
-  max-width:600px;
-  color:#fff;
-  font-size:clamp(.98rem,1.5vw,1.12rem);
-  line-height:1.65;
-  text-shadow:0 1px 12px rgba(0,0,0,.85);
-}
-.tt-hero .tt-btns{ display:flex; flex-wrap:wrap; gap:12px; justify-content:flex-start; }
-.tt-hero .tt-arrow{
-  position:absolute;
-  top:50%;
-  transform:translateY(-50%);
-  z-index:5;
-  width:40px;
-  height:40px;
-  border-radius:50%;
-  border:1px solid rgba(255,255,255,.55);
-  background:rgba(7,24,48,.35);
-  color:#fff;
-  cursor:pointer;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:14px;
-}
-.tt-hero .tt-prev{ left:14px; }
-.tt-hero .tt-next{ right:14px; }
-.tt-hero .tt-arrow:hover{ background:var(--th-red,#e53935); border-color:var(--th-red,#e53935); }
-.tt-hero .tt-dots{
-  position:absolute;
-  left:0;
-  right:0;
-  bottom:12px;
-  z-index:5;
-  display:flex;
-  justify-content:center;
-  gap:8px;
-}
-.tt-hero .tt-dot{
-  width:9px;
-  height:9px;
-  padding:0;
-  border:0;
-  border-radius:6px;
-  background:rgba(255,255,255,.65);
-  cursor:pointer;
-}
-.tt-hero .tt-dot.is-on{ width:26px; background:#fff; }
-@media (max-width:1100px){ .tt-hero .tt-arrow{ display:none; } }
-@media (max-width:900px){
-  .tt-hero .tt-slide::before{ background:linear-gradient(180deg, rgba(7,24,48,.48) 0%, rgba(7,24,48,.24) 100%) !important; }
-}
-@media (max-width:640px){
-  :root{ --tt-hero-my:10px; --tt-hero-radius:12px; --tt-hero-pt:32px; --tt-hero-pb:32px; }
-  .tt-hero{ margin:var(--tt-hero-my) 10px; }
-  .tt-hero .tt-track{ height:auto; min-height:360px; }
-  .tt-hero .tt-slide{ position:relative; height:auto !important; min-height:360px !important; }
-  .tt-hero .tt-slide:not(.is-active){ display:none; }
-  .tt-hero .tt-copy{ max-width:none; margin:0 auto; text-align:center; }
-  .tt-hero .tt-btns{ flex-direction:column; align-items:stretch; justify-content:center; gap:10px; }
-  .tt-hero .tt-btns .hp-btn{ width:100%; padding:11px 18px; font-size:13px; }
-  .tt-hero .tt-dots{ bottom:10px; }
-  .tt-hero .tt-dot{ width:8px; height:8px; }
-  .tt-hero .tt-dot.is-on{ width:22px; }
-}
-@media (prefers-reduced-motion:reduce){ .tt-hero .tt-slide{ transition:none; } }
-</style>
-<style id="tt-hero-smooth-v1">
-/* tt-hero-smooth-v1 : smooth cross-fade, slow zoom and staggered text for the home slider */
-.tt-hero .tt-slide{ z-index:0; transition:opacity 1.2s cubic-bezier(.4,0,.2,1), visibility 0s linear 1.2s; }
-.tt-hero .tt-slide.is-active{ z-index:2; opacity:1; visibility:visible; transition:opacity 1.2s cubic-bezier(.4,0,.2,1), visibility 0s linear 0s; }
-.tt-hero .tt-slide.is-prev{ z-index:1; opacity:1; visibility:visible; transition:none; }
-
-.tt-hero .tt-bg{ transform:scale(1.07); transition:none; will-change:transform; }
-.tt-hero .tt-slide.is-active .tt-bg{ transform:scale(1); transition:transform 8s ease-out; }
-.tt-hero .tt-slide.is-prev .tt-bg{ transform:scale(1); transition:none; }
-
-.tt-hero .tt-copy > *{ opacity:0; transform:translateY(18px); transition:none; }
-.tt-hero .tt-slide.is-active .tt-copy > *{ opacity:1; transform:none; transition:opacity .8s ease, transform .8s ease; }
-.tt-hero .tt-slide.is-active .tt-copy > :nth-child(1){ transition-delay:.35s; }
-.tt-hero .tt-slide.is-active .tt-copy > :nth-child(2){ transition-delay:.45s; }
-.tt-hero .tt-slide.is-active .tt-copy > :nth-child(3){ transition-delay:.55s; }
-.tt-hero .tt-slide.is-active .tt-copy > :nth-child(4){ transition-delay:.65s; }
-.tt-hero .tt-slide.is-prev .tt-copy > *{ opacity:1; transform:none; transition:none; }
-
-.tt-hero .tt-dot{ transition:width .4s ease, background .4s ease; }
-.tt-hero .tt-arrow{ transition:background .25s ease, border-color .25s ease, transform .25s ease; }
-
-/* phones: slides are stacked in one grid cell, so they cross-fade too (before, the other slide was hidden with no transition) */
-@media (max-width:640px){
-  .tt-hero .tt-track{ display:grid !important; height:auto !important; min-height:0 !important; }
-  .tt-hero .tt-slide{ grid-area:1 / 1; position:relative !important; display:flex !important; height:auto !important; min-height:360px !important; }
-  .tt-hero .tt-slide:not(.is-active){ display:flex !important; }
-}
-@media (prefers-reduced-motion:reduce){
-  .tt-hero .tt-slide, .tt-hero .tt-slide.is-active, .tt-hero .tt-bg, .tt-hero .tt-copy > *{ transition:none !important; transform:none !important; }
-  .tt-hero .tt-copy > *{ opacity:1 !important; }
-}
-</style>
 <main class="hp" id="main">
     <!-- tt-hero -->
 <?php
@@ -995,146 +805,204 @@ if ( $ofr_on ) : ?>
     });
 })();
 </script>
-<style id="tt-hero-mobile-fix">
-/* Clean responsive hero: no clipping, no button overlap, tight gap */
-html body .tt-hero {
-  position: relative !important;
-  max-width: 1280px !important;
-  margin: 8px auto 12px !important;
-  padding: 0 !important;
-  border-radius: 14px !important;
-  overflow: hidden !important;
-  background: #0b2436 !important;
-  box-shadow: 0 8px 24px rgba(0,0,0,.10) !important;
+<style id="tt-hero-v2">
+/* tt-hero-v2 : one clean hero block. Slides stretch to the full card, arrows and dots are absolute, same card as the other heroes. */
+html body main.hp{ background:#fff !important; background-image:none !important; }
+
+/* card: same as every other hero (radius, shadow, side margins) */
+html body .tt-hero.tt-hero{
+  --tt-h:clamp(360px,44vh,460px);
+  position:relative !important;
+  display:block !important;
+  width:auto !important;
+  max-width:var(--container-max,1340px) !important;
+  margin:10px auto !important;
+  padding:0 !important;
+  border-radius:14px !important;
+  overflow:hidden !important;
+  background:none !important;
+  background-image:none !important;
+  box-shadow:0 10px 28px rgba(0,0,0,.12) !important;
+  isolation:isolate;
 }
-html body .tt-hero .tt-track {
-  position: relative !important;
-  display: grid !important;
-  width: 100% !important;
-  height: clamp(390px, 46vh, 480px) !important;
-  min-height: 0 !important;
-  margin: 0 !important;
-  padding: 0 !important;
+html body .tt-hero.tt-hero::after{ content:none !important; display:none !important; }
+@media (max-width:1400px){
+  html body .tt-hero.tt-hero{ max-width:none !important; margin:10px clamp(12px,2vw,28px) !important; }
 }
-html body .tt-hero .tt-slide {
-  grid-area: 1 / 1 !important;
-  position: relative !important;
-  inset: auto !important;
-  width: 100% !important;
-  height: 100% !important;
-  min-height: 0 !important;
-  margin: 0 !important;
-  padding: 36px 0 44px !important;
-  display: flex !important;
-  align-items: center !important;
-  overflow: hidden !important;
-}
-html body .tt-hero .tt-slide:not(.is-active) {
-  opacity: 0 !important;
-  visibility: hidden !important;
-  pointer-events: none !important;
-}
-html body .tt-hero .tt-slide.is-active {
-  opacity: 1 !important;
-  visibility: visible !important;
-  z-index: 2 !important;
-}
-html body .tt-hero .tt-bg {
-  position: absolute !important;
-  inset: 0 !important;
-  width: 100% !important;
-  height: 100% !important;
-  max-width: none !important;
-  object-fit: cover !important;
-  object-position: center center !important;
-  z-index: 0 !important;
-}
-html body .tt-hero .tt-slide::before {
-  content: "" !important;
-  position: absolute !important;
-  inset: 0 !important;
-  z-index: 1 !important;
-  background: linear-gradient(90deg, rgba(7,24,48,.62) 0%, rgba(7,24,48,.28) 55%, rgba(7,24,48,.06) 100%) !important;
-}
-html body .tt-hero .hp-wrap {
-  position: relative !important;
-  z-index: 2 !important;
-  width: 100% !important;
-}
-html body .tt-hero .tt-btns {
-  display: flex !important;
-  flex-wrap: wrap !important;
-  gap: 12px !important;
-  align-items: center !important;
-}
-html body .tt-hero .tt-btns .hp-btn {
-  width: auto !important;
-  min-height: 44px !important;
-  padding: 11px 20px !important;
-  line-height: 1.2 !important;
-  white-space: nowrap !important;
-}
-html body .tt-hero .tt-dots {
-  bottom: 10px !important;
-  z-index: 10 !important;
+@media (max-width:640px){
+  html body .tt-hero.tt-hero{ --tt-h:340px; margin:10px !important; border-radius:12px !important; }
 }
 
-/* Mobile: auto height so nothing clips or collides */
-@media (max-width: 768px) {
-  html body .tt-hero {
-    margin: 6px 10px 10px !important;
-    border-radius: 12px !important;
-  }
-  html body .tt-hero .tt-track {
-    display: block !important;
-    height: auto !important;
-  }
-  html body .tt-hero .tt-slide {
-    display: none !important;
-    height: auto !important;
-    padding: 28px 0 42px !important;
-  }
-  html body .tt-hero .tt-slide.is-active {
-    display: flex !important;
-  }
-  html body .tt-hero .tt-copy {
-    text-align: center !important;
-    max-width: none !important;
-  }
-  html body .tt-hero .tt-eyebrow {
-    font-size: 11px !important;
-    margin-bottom: 6px !important;
-  }
-  html body .tt-hero .tt-title {
-    font-size: clamp(1.45rem, 6.2vw, 1.9rem) !important;
-    margin-bottom: 8px !important;
-  }
-  html body .tt-hero .tt-text {
-    font-size: 0.94rem !important;
-    line-height: 1.5 !important;
-    margin-bottom: 16px !important;
-  }
-  html body .tt-hero .tt-btns {
-    flex-direction: column !important;
-    align-items: stretch !important;
-    gap: 10px !important;
-  }
-  html body .tt-hero .tt-btns .hp-btn {
-    width: 100% !important;
-    white-space: normal !important;
-  }
-  html body .tt-hero .tt-arrow {
-    display: none !important;
-  }
+/* track: all slides share one grid cell, so the cell is as tall as the tallest slide and every slide fills it */
+html body .tt-hero.tt-hero .tt-track{
+  position:relative !important;
+  display:grid !important;
+  width:100% !important;
+  height:auto !important;
+  min-height:0 !important;
+  margin:0 !important;
+  padding:0 !important;
+  overflow:hidden !important;
+  background:none !important;
+}
+html body .tt-hero.tt-hero .tt-slide{
+  grid-area:1 / 1 !important;
+  position:relative !important;
+  inset:auto !important;
+  display:flex !important;
+  align-items:center !important;
+  width:auto !important;
+  height:auto !important;
+  min-height:var(--tt-h) !important;
+  margin:0 !important;
+  padding:34px 0 46px !important;
+  overflow:hidden !important;
+  border-radius:0 !important;
+  background:#0b2436 !important;
+  opacity:0 !important;
+  visibility:hidden !important;
+  z-index:0 !important;
+  pointer-events:none;
+  transition:opacity 1.2s cubic-bezier(.4,0,.2,1), visibility 0s linear 1.2s !important;
+}
+html body .tt-hero.tt-hero .tt-slide.is-prev{ opacity:1 !important; visibility:visible !important; z-index:1 !important; transition:none !important; }
+html body .tt-hero.tt-hero .tt-slide.is-active{
+  opacity:1 !important; visibility:visible !important; z-index:2 !important; pointer-events:auto;
+  transition:opacity 1.2s cubic-bezier(.4,0,.2,1), visibility 0s linear 0s !important;
 }
 
-/* Tighten gap to trust strip */
-html body .tt-hero + section,
-html body .tt-hero + div,
-html body .tt-hero + .hp-trust,
-html body .tt-hero + .trust-strip {
-  margin-top: 0 !important;
-  padding-top: 8px !important;
+/* picture fills the whole slide, slow zoom */
+html body .tt-hero.tt-hero .tt-bg{
+  position:absolute !important;
+  inset:0 !important;
+  width:100% !important;
+  height:100% !important;
+  max-width:none !important;
+  margin:0 !important;
+  padding:0 !important;
+  object-fit:cover !important;
+  object-position:center center !important;
+  display:block !important;
+  z-index:0 !important;
+  transform:scale(1.07);
+  transition:none;
+  will-change:transform;
+}
+html body .tt-hero.tt-hero .tt-slide.is-active .tt-bg{ transform:scale(1); transition:transform 8s ease-out; }
+html body .tt-hero.tt-hero .tt-slide.is-prev .tt-bg{ transform:scale(1); transition:none; }
+
+/* same overlay as the other heroes */
+html body .tt-hero.tt-hero .tt-slide::before{
+  content:"" !important;
+  position:absolute !important;
+  inset:0 !important;
+  z-index:1 !important;
+  background:linear-gradient(90deg,rgba(7,24,48,.62) 0%,rgba(7,24,48,.28) 55%,rgba(7,24,48,.05) 100%) !important;
+}
+@media (max-width:900px){
+  html body .tt-hero.tt-hero .tt-slide::before{ background:linear-gradient(180deg,rgba(7,24,48,.5) 0%,rgba(7,24,48,.3) 100%) !important; }
+}
+
+/* text */
+html body .tt-hero.tt-hero .hp-wrap{
+  position:relative !important;
+  z-index:2 !important;
+  width:100% !important;
+  max-width:none !important;
+  margin:0 !important;
+  padding:0 clamp(18px,4vw,48px) !important;
+  background:none !important;
+}
+html body .tt-hero.tt-hero .tt-copy{ max-width:660px; margin:0; text-align:left; }
+html body .tt-hero.tt-hero .tt-eyebrow{
+  display:block; margin:0 0 10px;
+  font:700 12.5px/1.4 var(--th-fb,'Inter',system-ui,sans-serif);
+  letter-spacing:.14em; text-transform:uppercase; color:#ff9e96; text-shadow:0 1px 8px rgba(0,0,0,.85);
+}
+html body .tt-hero.tt-hero .tt-title{
+  margin:0 0 12px; color:#fff;
+  font-family:var(--th-fh,'Oswald','Arial Narrow',sans-serif);
+  font-size:clamp(1.5rem,3.4vw,2.6rem); line-height:1.15; text-transform:uppercase; letter-spacing:.01em;
+  text-shadow:0 2px 16px rgba(0,0,0,.85);
+}
+html body .tt-hero.tt-hero .tt-text{
+  margin:0 0 20px; max-width:600px; color:#fff;
+  font-size:clamp(.95rem,1.5vw,1.1rem); line-height:1.65; text-shadow:0 1px 12px rgba(0,0,0,.85);
+}
+html body .tt-hero.tt-hero .tt-btns{ display:flex !important; flex-wrap:wrap !important; gap:12px !important; align-items:center !important; justify-content:flex-start !important; }
+html body .tt-hero.tt-hero .tt-btns .hp-btn{ width:auto !important; min-height:44px !important; padding:11px 20px !important; line-height:1.2 !important; white-space:nowrap !important; }
+
+/* text slides in one line after another when a slide becomes active */
+html body .tt-hero.tt-hero .tt-copy > *{ opacity:0; transform:translateY(18px); transition:none; }
+html body .tt-hero.tt-hero .tt-slide.is-active .tt-copy > *{ opacity:1; transform:none; transition:opacity .8s ease, transform .8s ease; }
+html body .tt-hero.tt-hero .tt-slide.is-active .tt-copy > :nth-child(1){ transition-delay:.35s; }
+html body .tt-hero.tt-hero .tt-slide.is-active .tt-copy > :nth-child(2){ transition-delay:.45s; }
+html body .tt-hero.tt-hero .tt-slide.is-active .tt-copy > :nth-child(3){ transition-delay:.55s; }
+html body .tt-hero.tt-hero .tt-slide.is-active .tt-copy > :nth-child(4){ transition-delay:.65s; }
+html body .tt-hero.tt-hero .tt-slide.is-prev .tt-copy > *{ opacity:1; transform:none; transition:none; }
+
+/* arrows and dots: forced back on top of the picture (this is what removes the blue strip) */
+html body .tt-hero.tt-hero .tt-arrow{
+  position:absolute !important;
+  top:50% !important;
+  bottom:auto !important;
+  transform:translateY(-50%) !important;
+  z-index:10 !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  width:40px !important;
+  height:40px !important;
+  margin:0 !important;
+  padding:0 !important;
+  border-radius:50% !important;
+  border:1px solid rgba(255,255,255,.55) !important;
+  background:rgba(7,24,48,.35) !important;
+  color:#fff !important;
+  font-size:14px !important;
+  cursor:pointer;
+  transition:background .25s ease, border-color .25s ease;
+}
+html body .tt-hero.tt-hero .tt-arrow:hover{ background:var(--th-red,#e53935) !important; border-color:var(--th-red,#e53935) !important; }
+html body .tt-hero.tt-hero .tt-prev{ left:14px !important; right:auto !important; }
+html body .tt-hero.tt-hero .tt-next{ right:14px !important; left:auto !important; }
+html body .tt-hero.tt-hero .tt-dots{
+  position:absolute !important;
+  left:0 !important; right:0 !important; bottom:12px !important; top:auto !important;
+  z-index:10 !important;
+  display:flex !important;
+  justify-content:center !important;
+  gap:8px !important;
+  margin:0 !important;
+  padding:0 !important;
+}
+html body .tt-hero.tt-hero .tt-dot{ width:9px; height:9px; padding:0; border:0; border-radius:6px; background:rgba(255,255,255,.65); cursor:pointer; transition:width .4s ease, background .4s ease; }
+html body .tt-hero.tt-hero .tt-dot.is-on{ width:26px; background:#fff; }
+@media (max-width:1100px){ html body .tt-hero.tt-hero .tt-arrow{ display:none !important; } }
+
+/* phones and small tablets: centred text, full width buttons, shorter padding */
+@media (max-width:768px){
+  html body .tt-hero.tt-hero .tt-slide{ padding:28px 0 40px !important; }
+  html body .tt-hero.tt-hero .tt-copy{ max-width:none; margin:0 auto; text-align:center; }
+  html body .tt-hero.tt-hero .tt-eyebrow{ font-size:11px; margin-bottom:6px; }
+  html body .tt-hero.tt-hero .tt-title{ font-size:clamp(1.4rem,6vw,1.8rem); margin-bottom:8px; }
+  html body .tt-hero.tt-hero .tt-text{ margin:0 auto 16px; font-size:.94rem; line-height:1.5; }
+  html body .tt-hero.tt-hero .tt-btns{ flex-direction:column !important; align-items:stretch !important; justify-content:center !important; gap:10px !important; }
+  html body .tt-hero.tt-hero .tt-btns .hp-btn{ width:100% !important; padding:11px 18px !important; font-size:13px !important; white-space:normal !important; }
+  html body .tt-hero.tt-hero .tt-dots{ bottom:10px !important; }
+  html body .tt-hero.tt-hero .tt-dot{ width:8px; height:8px; }
+  html body .tt-hero.tt-hero .tt-dot.is-on{ width:22px; }
+}
+
+/* same small gap after the hero on desktop, tablet and phone: 10px hero margin + a short first row in the trust strip */
+html body .hp-trust{ margin:0 !important; padding:0 !important; }
+html body .hp-trust ul{ margin:0 !important; padding:0 !important; }
+html body .hp-trust li{ padding:clamp(12px,1.6vw,18px) 12px !important; }
+@media (max-width:560px){ html body .hp-trust li{ padding:12px 8px !important; } }
+
+@media (prefers-reduced-motion:reduce){
+  html body .tt-hero.tt-hero .tt-slide, html body .tt-hero.tt-hero .tt-slide.is-active, html body .tt-hero.tt-hero .tt-bg, html body .tt-hero.tt-hero .tt-copy > *{ transition:none !important; transform:none !important; }
+  html body .tt-hero.tt-hero .tt-copy > *{ opacity:1 !important; }
 }
 </style>
 <?php get_footer(); ?>
