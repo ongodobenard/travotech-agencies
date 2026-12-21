@@ -956,4 +956,117 @@ if ( $ofr_on ) : ?>
     });
 })();
 </script>
+<style id="tt-hero-final-override">
+html body .tt-hero {
+  position: relative !important;
+  max-width: 1280px !important;
+  margin: 12px auto !important;
+  padding: 0 !important;
+  border-radius: 14px !important;
+  background: transparent !important;
+  overflow: hidden !important;
+  box-shadow: 0 10px 28px rgba(0,0,0,.12) !important;
+}
+@media (max-width: 1320px) {
+  html body .tt-hero { margin: 12px 16px !important; }
+}
+html body .tt-hero .tt-track {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  height: clamp(380px, 46vh, 480px) !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  background: transparent !important;
+}
+html body .tt-hero .tt-slide {
+  position: absolute !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 36px 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  overflow: hidden !important;
+  border-radius: 14px !important;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .6s ease, visibility .6s ease;
+}
+html body .tt-hero .tt-slide.is-active {
+  opacity: 1 !important;
+  visibility: visible !important;
+  z-index: 2 !important;
+}
+html body .tt-hero .tt-bg {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  object-fit: cover !important;
+  object-position: center center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: block !important;
+  z-index: 0 !important;
+}
+html body .tt-hero .tt-slide::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 1 !important;
+  background: linear-gradient(90deg, rgba(7,24,48,.62) 0%, rgba(7,24,48,.26) 55%, rgba(7,24,48,.05) 100%) !important;
+}
+html body .tt-hero .hp-wrap {
+  position: relative !important;
+  z-index: 2 !important;
+  width: 100% !important;
+  background: transparent !important;
+}
+html body .tt-hero .tt-arrow {
+  position: absolute !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  z-index: 10 !important;
+  width: 40px !important;
+  height: 40px !important;
+  margin: 0 !important;
+  border-radius: 50% !important;
+  border: 1px solid rgba(255,255,255,.55) !important;
+  background: rgba(7,24,48,.4) !important;
+  color: #fff !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+}
+html body .tt-hero .tt-prev { left: 14px !important; right: auto !important; }
+html body .tt-hero .tt-next { right: 14px !important; left: auto !important; }
+html body .tt-hero .tt-dots {
+  position: absolute !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 14px !important;
+  z-index: 10 !important;
+  display: flex !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+@media (max-width: 640px) {
+  html body .tt-hero { margin: 10px 10px !important; border-radius: 12px !important; }
+  html body .tt-hero .tt-track { height: 360px !important; }
+  html body .tt-hero .tt-arrow { display: none !important; }
+}
+</style>
 <?php get_footer(); ?>
