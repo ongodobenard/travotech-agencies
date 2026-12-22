@@ -88,40 +88,50 @@ function th_lab_pages() {
         if ( ! isset( $p[ $slug ] ) ) { continue; }
         foreach ( $list as $h => $text ) { $p[ $slug ]['sections'][ $h ] = '<p>' . $text . '</p>'; }
     }
-    /* lab-layout-v1 : definition, benefits, uses */
+    /* lab-layout-v1 : five two-box sections (v2) */
     $boxes = array(
-        'school-laboratory-equipment-kenya' => array( 'school laboratory equipment',
-            array( 'School laboratory equipment is the apparatus and instruments learners use to carry out science experiments safely.', 'It covers glassware, microscopes, measuring tools, heating apparatus, physics kits and safety gear.' ),
-            array( 'Learners understand science better when they observe and measure for themselves.', 'Enough well kept apparatus allows smaller practical groups and smoother lessons and examinations.' ),
-            array( 'Primary, junior and senior schools setting up or restocking laboratories.', 'Colleges and training centres running Biology, Chemistry and Physics practicals.' ) ),
-        'hospital-laboratory-equipment-kenya' => array( 'hospital laboratory equipment',
-            array( 'Hospital laboratory equipment is the set of machines and instruments used to test patient samples.', 'It includes analyzers, centrifuges, microscopes, balances and sterilizers.' ),
-            array( 'Suitable machines help a laboratory produce consistent results in less time.', 'On site testing can support quicker clinical decisions and fewer referred samples.' ),
-            array( 'Hospitals, clinics and maternity facilities with their own laboratories.', 'Diagnostic, research and training laboratories across Kenya.' ) ),
-        'school-laboratory-chemicals-reagents-kenya' => array( 'school laboratory chemicals and reagents',
-            array( 'School laboratory chemicals are substances used in science lessons to show reactions and test samples.', 'A reagent is a chemical or solution used to detect, measure or produce a reaction.' ),
-            array( 'Practicals connect theory to what learners can see, such as colour changes and titration end points.', 'Ordering correct grades and quantities reduces waste and last minute shortages.' ),
-            array( 'Chemistry and Biology departments preparing lessons and practical tests.', 'Schools preparing for national examination practicals, ordering through a responsible adult.' ) ),
-        'hospital-laboratory-chemicals-reagents-kenya' => array( 'laboratory reagents',
-            array( 'Laboratory reagents are prepared chemicals that react with patient samples so that a result can be measured.', 'Reagent kits group the components needed for a test such as LFT, UEC or lipid profile.' ),
-            array( 'Ready prepared kits save preparation time and support consistent testing.', 'Planned reordering helps avoid stock-outs and expired stock.' ),
-            array( 'Hospital and clinic laboratories running routine chemistry tests.', 'Diagnostic laboratories doing blood grouping and serology.' ) ),
-        'theatre-icu-equipment-kenya' => array( 'theatre and ICU equipment',
-            array( 'Theatre equipment supports surgery, including lights, tables, anaesthesia machines and suction.', 'ICU equipment monitors and supports critically ill patients, including ventilators and pumps.' ),
-            array( 'Good lighting, positioning and monitoring help teams work safely.', 'Reliable, serviced equipment reduces interruptions during patient care.' ),
-            array( 'Hospitals, surgical centres and maternity theatres.', 'Intensive care and high dependency units.' ) ),
-        'orthopedic-homecare-products-kenya' => array( 'orthopedic and homecare products',
-            array( 'Orthopedic products support bones, joints and muscles, for example braces, belts and collars.', 'Homecare and rehabilitation products help with movement and daily living, such as walkers and commodes.' ),
-            array( 'A well fitted support can improve comfort and stability during recovery.', 'Mobility aids can help a person move more safely and independently.' ),
-            array( 'People recovering from injury or surgery, older adults and people with limited mobility.', 'Physiotherapy clinics, hospitals and care homes.' ) ),
+    'school-laboratory-equipment-kenya' => array( 'school laboratory equipment', array(
+        array( 'School laboratory equipment is the apparatus learners and teachers use to carry out science experiments. It helps a class observe, measure and record results instead of only reading about them in a textbook.', 'It includes laboratory glassware, microscopes, balances, Bunsen burners, tripod stands, physics apparatus and safety gear. A good science lab equipment list is based on the subjects taught and the number of learners.' ),
+        array( 'Well equipped school laboratories make Biology, Chemistry and Physics lessons practical and easier to remember. Learners build confidence in handling apparatus long before practical examinations.', 'Buying enough apparatus reduces waiting and crowding at benches. Durable equipment that is stored well also lasts for several school terms, which makes an affordable purchase better value.' ),
+        array( 'Primary and junior secondary schools introducing integrated science need simple, sturdy apparatus. Senior schools need a wider range for separate Biology, Chemistry and Physics practicals.', 'New schools, schools adding a second laboratory, colleges and training centres in Nairobi and other counties also order science equipment when class numbers grow.' ),
+        array( 'Start with the syllabus and the practicals your teachers plan to run. Count learners per group, note what is broken or missing, then separate urgent items from those that can wait.', 'Compare quotations line by line. Check material, capacity and measuring range. Cheap apparatus is only a saving when it is accurate and strong enough for classroom use.' ),
+        array( 'Schools can request school lab equipment prices in Nairobi by WhatsApp, phone or email. Send one list with quantities so that you receive one clear and itemised quotation.', 'We deliver to schools in Thika, Kiambu, Nakuru, Eldoret, Kisumu, Mombasa, Meru, Nyeri and other parts of Kenya. Delivery cost and timing are confirmed before you pay.' ) ) ),
+    'hospital-laboratory-equipment-kenya' => array( 'hospital laboratory equipment', array(
+        array( 'Hospital laboratory equipment is the machinery and instruments used to examine blood, urine and other patient samples. The results help clinicians diagnose conditions and follow up treatment.', 'Common medical lab equipment includes analyzers, centrifuges, microscopes, autoclaves, incubators and electronic balances. The right mix depends on the tests a facility offers.' ),
+        array( 'Suitable laboratory machines can shorten the time between sample collection and results. Testing on site also means fewer samples sent away and fewer return visits for patients.', 'Properly maintained equipment supports consistent results and safer working. Planning servicing early helps a busy laboratory in Kenya avoid long interruptions.' ),
+        array( 'Hospitals, private clinics, nursing homes and maternity facilities need dependable equipment for routine daily testing. The capacity should match the number of patients served.', 'Diagnostic laboratories, medical training colleges and county health projects also buy laboratory equipment when opening new units or replacing old machines.' ),
+        array( 'List your tests, expected daily samples and available bench space. Confirm the power supply, then ask which reagents and consumables each analyzer needs.', 'Compare total cost, not only the purchase price. An affordable machine with available reagents, spare parts and training is often better value than the cheapest option.' ),
+        array( 'Request medical laboratory equipment prices in Nairobi with a list of models or tests. A written quotation makes approval easier for owners and procurement teams.', 'We deliver to clinics and hospitals in Thika, Machakos, Nakuru, Eldoret, Kisumu, Mombasa, Meru, Nyeri and other towns across Kenya.' ) ) ),
+    'school-laboratory-chemicals-reagents-kenya' => array( 'school laboratory chemicals and reagents', array(
+        array( 'School laboratory chemicals are substances used in science lessons to show reactions and test samples. They include acids, alkalis, salts and indicators in suitable grades and concentrations.', 'A reagent is a chemical or prepared solution used to detect, measure or cause a reaction. Iodine, Benedict and Biuret solutions are familiar examples used in food tests.' ),
+        array( 'Chemistry practicals let learners see colour changes, gas production and titration end points for themselves. This links theory in class to evidence on the bench.', 'Ordering the right quantities cuts waste and prevents shortages during practical lessons. A single planned order is also easier to budget for than many small purchases.' ),
+        array( 'Chemistry and Biology departments in junior and senior schools use reagents through the term. Stock should match the practical timetable and class sizes.', 'Schools preparing for national examinations need their items early. Orders should be placed by the school or a responsible adult and handled by trained staff.' ),
+        array( 'State the chemical name, grade, concentration and quantity for each item. Check what is still in the store before ordering to avoid duplicates and expired stock.', 'Ask for safety data sheets and clear labels. Affordable school chemicals should still be well packed, correctly named and suitable for the experiment.' ),
+        array( 'Ask for a school reagents price list in Nairobi by sending your requirement list. We confirm availability, pack sizes and prices item by item.', 'For schools in Kiambu, Nakuru, Eldoret, Kisumu, Mombasa, Meru, Nyeri and other areas, transport arrangements are confirmed with the quotation.' ) ) ),
+    'hospital-laboratory-chemicals-reagents-kenya' => array( 'laboratory reagents', array(
+        array( 'Laboratory reagents are prepared chemicals that react with patient samples so that a substance can be detected or measured. They are essential for clinical chemistry and many other tests.', 'Reagent kits group the components needed for a particular test, such as liver function, kidney function or lipid profile. Each kit comes with instructions for use.' ),
+        array( 'Ready prepared reagent kits reduce preparation time and support consistent testing. Staff can follow one documented method for each test.', 'Regular reordering helps avoid stock-outs and delayed results. Buying quantities that match your workload also reduces the number of expired kits.' ),
+        array( 'Hospital and clinic laboratories use chemistry reagents every day. Their orders depend on test volumes and the analyzers they run.', 'Diagnostic laboratories and training institutions also order blood grouping and serology products for routine work and teaching.' ),
+        array( 'Check analyzer compatibility, method, tests per pack, storage temperature, expiry date and open-vial stability before ordering.', 'Compare cost per test rather than pack price alone. An affordable reagent kit must still suit your system and be stored as the label directs.' ),
+        array( 'Request chemistry reagent prices in Nairobi with your test list and monthly volumes. Mention the analyzer model so that compatibility can be checked.', 'We supply laboratories in Thika, Nakuru, Eldoret, Kisumu, Mombasa and other towns. Cold storage needs are confirmed before dispatch.' ) ) ),
+    'theatre-icu-equipment-kenya' => array( 'theatre and ICU equipment', array(
+        array( 'Theatre equipment is used to carry out surgery safely. It includes operating lights, theatre tables, anaesthesia machines, suction machines, diathermy units and instrument trolleys.', 'ICU equipment monitors and supports critically ill patients. It includes ICU beds, patient monitors, ventilators, infusion pumps, syringe pumps and oxygen equipment.' ),
+        array( 'Good lighting and positioning help surgical teams see and work comfortably. Continuous monitoring helps staff notice changes in a patient early.', 'Reliable equipment with planned servicing reduces breakdowns and postponed procedures. This protects both patient care and the hospital budget.' ),
+        array( 'Hospitals, day surgery centres and maternity theatres need equipment matched to the procedures they perform each week.', 'Intensive care and high dependency units in private, mission and county facilities need dependable monitoring and life support devices.' ),
+        array( 'Agree on the list with surgeons, anaesthetists and nurses. Confirm power and backup, medical gas connections, space, warranty and spare parts.', 'Ask what installation and user training are included. An affordable ICU bed or theatre light should also be easy to clean, service and operate.' ),
+        array( 'Request theatre and ICU equipment prices in Nairobi for single items or a complete set-up. Each item is shown separately on the quotation.', 'We serve facilities in Thika, Kiambu, Machakos, Nakuru, Eldoret, Kisumu, Mombasa, Meru, Nyeri and other towns in Kenya.' ) ) ),
+    'orthopedic-homecare-products-kenya' => array( 'orthopedic and homecare products', array(
+        array( 'Orthopedic products support bones, joints and muscles. Examples include knee braces, ankle supports, lumbar belts, cervical collars, arm slings and splints.', 'Homecare and rehabilitation products help people move and manage daily activities. They include wheelchairs, crutches, walking frames, commode chairs and home care beds.' ),
+        array( 'A support that fits well can add comfort and stability during recovery. It should be worn as advised by a doctor or physiotherapist.', 'Mobility aids can help a person move more safely and take part in daily life. Homecare equipment can also make the work of family caregivers easier.' ),
+        array( 'People recovering from injury or surgery often need supports or walking aids for a period. Older adults may need longer term help with balance and movement.', 'Physiotherapy clinics, hospitals, care homes and families caring for a relative at home also buy rehabilitation products in Nairobi.' ),
+        array( 'Take the measurements the product asks for and note the user weight, height and purpose. Check the doorway and room space before choosing large equipment.', 'Compare material, adjustability and comfort as well as price. Cheap crutches or braces are not good value if the size or weight rating is wrong.' ),
+        array( 'Ask for wheelchair, crutches and knee brace prices in Nairobi by WhatsApp or phone. Tell us the condition or need as advised by your clinician.', 'We deliver orthopedic products to Thika, Kiambu, Machakos, Nakuru, Eldoret, Kisumu, Mombasa, Meru, Nyeri and other parts of Kenya.' ) ) ),
     );
     foreach ( $boxes as $slug => $b ) {
         if ( ! isset( $p[ $slug ] ) ) { continue; }
-        $two = function ( $x ) { return '<div class="lp-two"><div><p>' . $x[0] . '</p></div><div><p>' . $x[1] . '</p></div></div>'; };
-        $special = array(
-            array( 'What is meant by ' . $b[0] . '?', $two( $b[1] ) ),
-            array( 'Benefits of ' . $b[0], $two( $b[2] ) ),
-            array( 'Who needs ' . $b[0] . '?', $two( $b[3] ) ) );
+        $heads = array( 'What is meant by ' . $b[0] . '?', 'Benefits of ' . $b[0], 'Who needs ' . $b[0] . '?', 'How to choose ' . $b[0], 'Buying ' . $b[0] . ' in Nairobi and Kenya' );
+        $special = array();
+        foreach ( $b[1] as $i => $x ) { $special[] = array( $heads[ $i ], '<div class="lp-two"><div><p>' . $x[0] . '</p></div><div><p>' . $x[1] . '</p></div></div>' ); }
         $mixed = array();
         foreach ( $p[ $slug ]['sections'] as $h => $html ) {
             if ( $special ) { $s = array_shift( $special ); $mixed[ $s[0] ] = $s[1]; }
