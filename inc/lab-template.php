@@ -69,6 +69,9 @@ foreach ( $d['faq'] as $q => $a ) { $schema[] = array( '@type' => 'Question', 'n
 .lp-two p{margin:0}
 @media(max-width:800px){.lp-text>h2+.lp-two{grid-template-columns:1fr;gap:10px}}
 @media(min-width:981px){html body .tt-hero.tt-hero.tt-hero--static .tt-title{font-size:clamp(1.5rem,2.4vw,2.1rem)}.lp h2{font-size:1.55rem}}
+/* lab-related-pills */
+.lp .lp-faq+h2~.lp-btn{font-size:12px;padding:8px 14px}
+@media(max-width:700px){.lp .lp-faq+h2~.lp-btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;vertical-align:top;width:calc(50% - 4px);min-height:46px;margin:0 0 8px;padding:6px;font-size:11px;line-height:1.3}.lp .lp-faq+h2~.lp-btn:nth-of-type(odd){margin-right:4px}}
 </style>
 <?php while ( have_posts() ) : the_post(); ?>
 <main class="lp">
