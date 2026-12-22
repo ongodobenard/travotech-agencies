@@ -62,6 +62,13 @@ foreach ( $d['faq'] as $q => $a ) { $schema[] = array( '@type' => 'Question', 'n
 .lp-faq details[open] summary::after{content:'\2212'}
 .lp-faq details p{margin:10px 0 0}
 @media(max-width:800px){.lp-faq{grid-template-columns:1fr;gap:10px}.lp-answer{padding:16px 18px;margin-top:18px}}
+/* lab-layout-v1 */
+.lp-text>h2:has(+.lp-two){text-align:center}
+.lp-text>h2+.lp-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;background:none;border:0;padding:0}
+.lp-two>div{background:#fff;border:1.5px solid #9fd8d9;border-radius:12px;padding:20px 24px}
+.lp-two p{margin:0}
+@media(max-width:800px){.lp-text>h2+.lp-two{grid-template-columns:1fr;gap:10px}}
+@media(min-width:981px){html body .tt-hero.tt-hero.tt-hero--static .tt-title{font-size:clamp(1.5rem,2.4vw,2.1rem)}.lp h2{font-size:1.55rem}}
 </style>
 <?php while ( have_posts() ) : the_post(); ?>
 <main class="lp">

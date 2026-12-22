@@ -88,5 +88,47 @@ function th_lab_pages() {
         if ( ! isset( $p[ $slug ] ) ) { continue; }
         foreach ( $list as $h => $text ) { $p[ $slug ]['sections'][ $h ] = '<p>' . $text . '</p>'; }
     }
+    /* lab-layout-v1 : definition, benefits, uses */
+    $boxes = array(
+        'school-laboratory-equipment-kenya' => array( 'school laboratory equipment',
+            array( 'School laboratory equipment is the apparatus and instruments learners use to carry out science experiments safely.', 'It covers glassware, microscopes, measuring tools, heating apparatus, physics kits and safety gear.' ),
+            array( 'Learners understand science better when they observe and measure for themselves.', 'Enough well kept apparatus allows smaller practical groups and smoother lessons and examinations.' ),
+            array( 'Primary, junior and senior schools setting up or restocking laboratories.', 'Colleges and training centres running Biology, Chemistry and Physics practicals.' ) ),
+        'hospital-laboratory-equipment-kenya' => array( 'hospital laboratory equipment',
+            array( 'Hospital laboratory equipment is the set of machines and instruments used to test patient samples.', 'It includes analyzers, centrifuges, microscopes, balances and sterilizers.' ),
+            array( 'Suitable machines help a laboratory produce consistent results in less time.', 'On site testing can support quicker clinical decisions and fewer referred samples.' ),
+            array( 'Hospitals, clinics and maternity facilities with their own laboratories.', 'Diagnostic, research and training laboratories across Kenya.' ) ),
+        'school-laboratory-chemicals-reagents-kenya' => array( 'school laboratory chemicals and reagents',
+            array( 'School laboratory chemicals are substances used in science lessons to show reactions and test samples.', 'A reagent is a chemical or solution used to detect, measure or produce a reaction.' ),
+            array( 'Practicals connect theory to what learners can see, such as colour changes and titration end points.', 'Ordering correct grades and quantities reduces waste and last minute shortages.' ),
+            array( 'Chemistry and Biology departments preparing lessons and practical tests.', 'Schools preparing for national examination practicals, ordering through a responsible adult.' ) ),
+        'hospital-laboratory-chemicals-reagents-kenya' => array( 'laboratory reagents',
+            array( 'Laboratory reagents are prepared chemicals that react with patient samples so that a result can be measured.', 'Reagent kits group the components needed for a test such as LFT, UEC or lipid profile.' ),
+            array( 'Ready prepared kits save preparation time and support consistent testing.', 'Planned reordering helps avoid stock-outs and expired stock.' ),
+            array( 'Hospital and clinic laboratories running routine chemistry tests.', 'Diagnostic laboratories doing blood grouping and serology.' ) ),
+        'theatre-icu-equipment-kenya' => array( 'theatre and ICU equipment',
+            array( 'Theatre equipment supports surgery, including lights, tables, anaesthesia machines and suction.', 'ICU equipment monitors and supports critically ill patients, including ventilators and pumps.' ),
+            array( 'Good lighting, positioning and monitoring help teams work safely.', 'Reliable, serviced equipment reduces interruptions during patient care.' ),
+            array( 'Hospitals, surgical centres and maternity theatres.', 'Intensive care and high dependency units.' ) ),
+        'orthopedic-homecare-products-kenya' => array( 'orthopedic and homecare products',
+            array( 'Orthopedic products support bones, joints and muscles, for example braces, belts and collars.', 'Homecare and rehabilitation products help with movement and daily living, such as walkers and commodes.' ),
+            array( 'A well fitted support can improve comfort and stability during recovery.', 'Mobility aids can help a person move more safely and independently.' ),
+            array( 'People recovering from injury or surgery, older adults and people with limited mobility.', 'Physiotherapy clinics, hospitals and care homes.' ) ),
+    );
+    foreach ( $boxes as $slug => $b ) {
+        if ( ! isset( $p[ $slug ] ) ) { continue; }
+        $two = function ( $x ) { return '<div class="lp-two"><div><p>' . $x[0] . '</p></div><div><p>' . $x[1] . '</p></div></div>'; };
+        $special = array(
+            array( 'What is meant by ' . $b[0] . '?', $two( $b[1] ) ),
+            array( 'Benefits of ' . $b[0], $two( $b[2] ) ),
+            array( 'Who needs ' . $b[0] . '?', $two( $b[3] ) ) );
+        $mixed = array();
+        foreach ( $p[ $slug ]['sections'] as $h => $html ) {
+            if ( $special ) { $s = array_shift( $special ); $mixed[ $s[0] ] = $s[1]; }
+            $mixed[ $h ] = $html;
+        }
+        foreach ( $special as $s ) { $mixed[ $s[0] ] = $s[1]; }
+        $p[ $slug ]['sections'] = $mixed;
+    }
     return $p;
 }
