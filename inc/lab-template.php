@@ -72,6 +72,12 @@ foreach ( $d['faq'] as $q => $a ) { $schema[] = array( '@type' => 'Question', 'n
 /* lab-related-pills */
 .lp .lp-faq+h2~.lp-btn{font-size:12px;padding:8px 14px}
 @media(max-width:700px){.lp .lp-faq+h2~.lp-btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;vertical-align:top;width:calc(50% - 4px);min-height:46px;margin:0 0 8px;padding:6px;font-size:11px;line-height:1.3}.lp .lp-faq+h2~.lp-btn:nth-of-type(odd){margin-right:4px}}
+/* lab-pill-grid */
+@media(max-width:700px){
+.lp .lp-wrap:has(>.lp-faq){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:8px;row-gap:8px}
+.lp .lp-wrap:has(>.lp-faq)>h2,.lp .lp-wrap>.lp-faq{grid-column:1/-1}
+.lp .lp-wrap:has(>.lp-faq)>a.lp-btn{display:flex;align-items:center;justify-content:center;text-align:center;width:100%!important;min-width:0;min-height:46px;margin:0!important;padding:6px;font-size:11px;line-height:1.3}
+}
 </style>
 <?php while ( have_posts() ) : the_post(); ?>
 <main class="lp">
