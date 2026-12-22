@@ -92,7 +92,7 @@ foreach ( $d['faq'] as $q => $a ) { $schema[] = array( '@type' => 'Question', 'n
 
     <?php if ( $items ) : ?>
     <section class="lp-sec"><div class="lp-wrap">
-        <h2>Laboratory products and prices in our shop</h2>
+        <h2>Products and prices in our shop</h2>
         <div class="lp-grid">
             <?php foreach ( $items as $it ) : $u = get_permalink( $it->get_id() ); ?>
             <article class="lp-card">
@@ -113,14 +113,15 @@ foreach ( $d['faq'] as $q => $a ) { $schema[] = array( '@type' => 'Question', 'n
     <section class="lp-sec"><div class="lp-wrap">
         <h2>Frequently asked questions</h2><div class="lp-faq">
         <?php foreach ( $d['faq'] as $q => $a ) : ?>
-        <details><summary><?php echo esc_html( $q ); ?></summary><p><?php echo esc_html( $a ); ?></p></details>
+        <details name="lpfaq"><summary><?php echo esc_html( $q ); ?></summary><p><?php echo esc_html( $a ); ?></p></details>
         <?php endforeach; ?>
-        </div><h2 style="margin-top:36px">Related laboratory supplies</h2>
+        </div><h2 style="margin-top:36px">Related supplies</h2>
         <?php foreach ( $all as $s => $p ) : if ( $s === $slug ) { continue; } ?>
         <a class="lp-btn" href="<?php echo esc_url( th_lab_url( $s ) ); ?>"><?php echo $p['menu']; ?></a>
         <?php endforeach; ?>
     </div></section>
 </main>
 <script type="application/ld+json"><?php echo wp_json_encode( array( '@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $schema ) ); ?></script>
+<script>document.addEventListener('toggle',function(e){var d=e.target;if(d.open&&d.closest&&d.closest('.lp-faq')){d.closest('.lp-faq').querySelectorAll('details[open]').forEach(function(o){if(o!==d)o.open=false;});}},true);</script>
 <?php endwhile;
 get_footer();

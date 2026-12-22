@@ -2,7 +2,7 @@
 /* Travotech lab supply pages v3 */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-function th_lab_pages() {
+function th_lab_pages_base() {
     return array(
     'school-laboratory-equipment-kenya' => array(
         'menu' => 'School Lab Equipment', 'img' => 'homebg.png', 'cats' => array( 'school-lab-equipment', 'laboratory-hospital-machines-and-equipment' ),
@@ -92,9 +92,11 @@ function th_lab_pages() {
     );
 }
 
+require_once __DIR__ . '/lab-seo.php';
+
 /* Create or refresh the pages once, including Yoast fields */
 add_action( 'init', function () {
-    if ( get_option( 'th_lab_pages_v4' ) ) { return; }
+    if ( get_option( 'th_lab_pages_v5' ) ) { return; }
     foreach ( th_lab_pages() as $slug => $p ) {
         $body = '<p>' . $p['intro'] . '</p>';
         foreach ( $p['sections'] as $h => $html ) { $body .= '<h2>' . $h . '</h2>' . $html; }
@@ -108,7 +110,7 @@ add_action( 'init', function () {
             update_post_meta( $id, '_yoast_wpseo_focuskw', $p['kw'] );
         }
     }
-    update_option( 'th_lab_pages_v4', 1 );
+    update_option( 'th_lab_pages_v5', 1 );
 } );
 
 function th_lab_url( $slug ) {
@@ -123,8 +125,8 @@ function th_lab_menu( $where ) {
         $links .= ( 'desktop' === $where ) ? '<li>' . $a . '</li>' : $a;
     }
     echo ( 'desktop' === $where )
-        ? '<li class="th-labs"><a href="#" onclick="return false;">Lab Supplies <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></a><ul>' . $links . '</ul></li>'
-        : '<details><summary>Lab Supplies</summary>' . $links . '</details>';
+        ? '<li class="th-labs"><a href="#" onclick="return false;">Lab &amp; Ortho <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></a><ul>' . $links . '</ul></li>'
+        : '<details><summary>Lab &amp; Ortho</summary>' . $links . '</details>';
 }
 
 add_action( 'wp_head', function () {
