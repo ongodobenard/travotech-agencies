@@ -672,12 +672,11 @@ if ( $ofr_on ) : ?>
         array( 'Mercy Chebet',    'Clinical Officer, Nakuru Family Health',       'Excellent after-sale support. Travotech helped us choose the right sterilisation and examination equipment for our clinic in Nakuru, and delivery was on time.', 'MC', '#4285F4' ),
         array( 'Kevin Kamau',     'Owner, Westlands Medical Laboratory, Nairobi', 'Quality laboratory equipment in Kenya at honest prices. I have ordered three times and every item arrived exactly as described. Highly recommended.', 'KK', '#EA4335' ),
     );
-    $gr_g = '<svg class="gr-g" viewBox="0 0 48 48" width="22" height="22" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.2 5.5-4.7 7.2l7.6 5.9c4.4-4.1 6.9-10.1 6.9-17.6z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>';
     ?>
     <section class="hp-sec alt gr-sec" aria-labelledby="hp-rev-h">
         <div class="hp-wrap">
             <div class="hp-head">
-                <h2 id="hp-rev-h">Google Reviews: What Hospitals, Clinics &amp; Laboratories in Kenya Say About Travotech</h2>
+                <h2 id="hp-rev-h">What Hospitals, Clinics &amp; Laboratories in Kenya Say About Travotech</h2>
                 <p>Trusted laboratory and hospital equipment supplier serving Nairobi, Thika, Mombasa, Nakuru, Kisumu and the rest of Kenya.</p>
             </div>
             <div class="gr-slider" id="hpGr" aria-roledescription="carousel" aria-label="Customer reviews">
@@ -690,11 +689,9 @@ if ( $ofr_on ) : ?>
                                 <div class="gr-top">
                                     <span class="gr-av" style="background:<?php echo esc_attr( $r[4] ); ?>;"><?php echo esc_html( $r[3] ); ?></span>
                                     <div class="gr-who"><strong><?php echo esc_html( $r[0] ); ?></strong><span><?php echo esc_html( $r[1] ); ?></span></div>
-                                    <?php echo $gr_g; // phpcs:ignore ?>
                                 </div>
                                 <div class="gr-stars" role="img" aria-label="5 out of 5 stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
                                 <p><?php echo esc_html( $r[2] ); ?></p>
-                                <div class="gr-foot"><?php echo $gr_g; // phpcs:ignore ?> <span>Posted on Google</span></div>
                             </article>
                         </div>
                         <?php endforeach; ?>
